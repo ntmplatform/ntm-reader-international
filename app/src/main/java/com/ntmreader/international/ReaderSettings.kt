@@ -40,7 +40,7 @@ import kotlin.math.roundToInt
 internal const val PRIVACY_URL = "https://ntmplatform.com/en/ntm-reader-international/privacy-policy/"
 
 // TODO(owner): replace with the public repository that holds the complete AGPL-3.0 source of this app.
-internal const val SOURCE_URL = "https://github.com/OWNER/ntm-reader-international"
+internal const val SOURCE_URL = "https://github.com/ntmplatform/ntm-reader-international"
 
 /** Grouped settings; each row opens a sheet or dialog. */
 @Composable
