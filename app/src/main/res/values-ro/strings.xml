@@ -399,4 +399,7 @@
     <string name="ocr_download_body">Datele OCR pentru %1$s (cu engleză) au %2$s. Apoi recunoașterea funcționează pe telefon.</string>
     <string name="checking_size">Se verifică dimensiunea…</string>
     <string name="email">E-mail</string>
+    <string name="developer_website">Site-ul dezvoltatorului</string>
+    <string name="bulgarian_reader_link">Cauți aplicația gratuită de lectură în bulgară? → NTM Reader</string>
+    <string name="welcome_developer_credit">De la NTM PLATFORM</string>
 </resources>

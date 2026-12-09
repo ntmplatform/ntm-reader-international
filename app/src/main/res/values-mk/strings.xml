@@ -397,4 +397,7 @@
     <string name="ocr_download_body">OCR податоците за %1$s (со англиски) се %2$s. Потоа препознавањето работи на телефонот.</string>
     <string name="checking_size">Се проверува големината…</string>
     <string name="email">Е-пошта</string>
+    <string name="developer_website">Веб-страница на развивачот</string>
+    <string name="bulgarian_reader_link">Го барате бесплатниот читач на бугарски? → NTM Reader</string>
+    <string name="welcome_developer_credit">Од NTM PLATFORM</string>
 </resources>

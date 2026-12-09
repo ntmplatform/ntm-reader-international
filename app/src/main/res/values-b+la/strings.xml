@@ -397,4 +397,7 @@
     <string name="ocr_download_body">Data OCR pro %1$s (cum Anglica) habent %2$s. Deinde agnitio in telephono operatur.</string>
     <string name="checking_size">Magnitudo inspicitur…</string>
     <string name="email">Inscriptio electronica</string>
+    <string name="developer_website">Situs interretialis auctoris</string>
+    <string name="bulgarian_reader_link">Lectorem Bulgaricum gratuitum quaeris? → NTM Reader</string>
+    <string name="welcome_developer_credit">A NTM PLATFORM</string>
 </resources>

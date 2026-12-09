@@ -399,4 +399,7 @@
     <string name="ocr_download_body">Valodas %1$s OCR dati (kopā ar angļu valodu) ir %2$s. Pēc tam atpazīšana notiek tālrunī.</string>
     <string name="checking_size">Pārbauda izmēru…</string>
     <string name="email">E-pasts</string>
+    <string name="developer_website">Izstrādātāja vietne</string>
+    <string name="bulgarian_reader_link">Meklējat bezmaksas lasītāju bulgāru valodā? → NTM Reader</string>
+    <string name="welcome_developer_credit">Izstrādātājs: NTM PLATFORM</string>
 </resources>

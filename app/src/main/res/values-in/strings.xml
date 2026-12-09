@@ -397,4 +397,7 @@
     <string name="ocr_download_body">Data OCR untuk %1$s (dengan bahasa Inggris) berukuran %2$s. Setelah itu pengenalan berjalan di ponsel.</string>
     <string name="checking_size">Memeriksa ukuran…</string>
     <string name="email">E-mail</string>
+    <string name="developer_website">Situs web pengembang</string>
+    <string name="bulgarian_reader_link">Mencari aplikasi baca gratis berbahasa Bulgaria? → NTM Reader</string>
+    <string name="welcome_developer_credit">Oleh NTM PLATFORM</string>
 </resources>

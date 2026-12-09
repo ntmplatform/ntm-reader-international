@@ -401,4 +401,7 @@
     <string name="ocr_download_body">Размер данных OCR для языка «%1$s» (с английским) — %2$s. После этого распознавание работает на телефоне.</string>
     <string name="checking_size">Проверка размера…</string>
     <string name="email">Эл. почта</string>
+    <string name="developer_website">Сайт разработчика</string>
+    <string name="bulgarian_reader_link">Ищете бесплатную читалку на болгарском? → NTM Reader</string>
+    <string name="welcome_developer_credit">От NTM PLATFORM</string>
 </resources>

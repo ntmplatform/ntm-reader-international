@@ -401,4 +401,7 @@
     <string name="ocr_download_body">Podatki OCR za %1$s (z angleščino) zavzamejo %2$s. Prepoznavanje nato deluje v telefonu.</string>
     <string name="checking_size">Preverjanje velikosti …</string>
     <string name="email">E-pošta</string>
+    <string name="developer_website">Spletno mesto razvijalca</string>
+    <string name="bulgarian_reader_link">Iščete brezplačni bralnik v bolgarščini? → NTM Reader</string>
+    <string name="welcome_developer_credit">Razvil NTM PLATFORM</string>
 </resources>

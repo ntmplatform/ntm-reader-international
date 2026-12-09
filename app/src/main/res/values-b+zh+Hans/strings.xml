@@ -395,4 +395,7 @@
     <string name="ocr_download_body">%1$s的 OCR 数据（含英语）大小为 %2$s。之后即可在手机上进行识别。</string>
     <string name="checking_size">正在检查大小…</string>
     <string name="email">电子邮件</string>
+    <string name="developer_website">开发者网站</string>
+    <string name="bulgarian_reader_link">在找免费的保加利亚语阅读器吗？ → NTM Reader</string>
+    <string name="welcome_developer_credit">由 NTM PLATFORM 开发</string>
 </resources>

@@ -397,4 +397,7 @@
     <string name="ocr_download_body">A(z) %1$s OCR-adatai (angollal együtt) %2$s méretűek. Ezután a felismerés a telefonon történik.</string>
     <string name="checking_size">Méret ellenőrzése…</string>
     <string name="email">E-mail</string>
+    <string name="developer_website">A fejlesztő webhelye</string>
+    <string name="bulgarian_reader_link">Az ingyenes bolgár olvasót keresed? → NTM Reader</string>
+    <string name="welcome_developer_credit">Fejlesztő: NTM PLATFORM</string>
 </resources>

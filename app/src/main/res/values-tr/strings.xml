@@ -397,4 +397,7 @@
     <string name="ocr_download_body">%1$s için OCR verileri (İngilizce dahil) %2$s. Ardından tanıma telefonda çalışır.</string>
     <string name="checking_size">Boyut kontrol ediliyor…</string>
     <string name="email">E-posta</string>
+    <string name="developer_website">Geliştiricinin web sitesi</string>
+    <string name="bulgarian_reader_link">Ücretsiz Bulgarca okuma uygulamasını mı arıyorsunuz? → NTM Reader</string>
+    <string name="welcome_developer_credit">NTM PLATFORM tarafından</string>
 </resources>

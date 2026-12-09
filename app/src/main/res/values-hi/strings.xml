@@ -397,4 +397,7 @@
     <string name="ocr_download_body">%1$s का OCR डेटा (अंग्रेज़ी सहित) %2$s का है। इसके बाद पहचान फ़ोन पर ही होती है।</string>
     <string name="checking_size">आकार जाँचा जा रहा है…</string>
     <string name="email">ई-मेल</string>
+    <string name="developer_website">डेवलपर की वेबसाइट</string>
+    <string name="bulgarian_reader_link">क्या आप मुफ़्त बल्गेरियाई रीडर ढूँढ रहे हैं? → NTM Reader</string>
+    <string name="welcome_developer_credit">NTM PLATFORM द्वारा</string>
 </resources>

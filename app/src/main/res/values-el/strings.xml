@@ -397,4 +397,7 @@
     <string name="ocr_download_body">Τα δεδομένα OCR για %1$s (μαζί με αγγλικά) έχουν μέγεθος %2$s. Στη συνέχεια η αναγνώριση γίνεται στο τηλέφωνο.</string>
     <string name="checking_size">Έλεγχος μεγέθους…</string>
     <string name="email">E-mail</string>
+    <string name="developer_website">Ιστότοπος του προγραμματιστή</string>
+    <string name="bulgarian_reader_link">Ψάχνετε τη δωρεάν εφαρμογή ανάγνωσης στα βουλγαρικά; → NTM Reader</string>
+    <string name="welcome_developer_credit">Από την NTM PLATFORM</string>
 </resources>

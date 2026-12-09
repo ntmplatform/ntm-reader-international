@@ -397,4 +397,7 @@
     <string name="ocr_download_body">%1$s-এর OCR ডেটা (ইংরেজিসহ) %2$s। এরপর শনাক্তকরণ ফোনেই কাজ করবে।</string>
     <string name="checking_size">আকার যাচাই হচ্ছে…</string>
     <string name="email">ই-মেইল</string>
+    <string name="developer_website">ডেভেলপারের ওয়েবসাইট</string>
+    <string name="bulgarian_reader_link">বিনামূল্যের বুলগেরীয় রিডার খুঁজছেন? → NTM Reader</string>
+    <string name="welcome_developer_credit">NTM PLATFORM-এর তৈরি</string>
 </resources>

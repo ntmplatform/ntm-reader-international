@@ -397,4 +397,7 @@
     <string name="ocr_download_body">OCR-gegevens voor %1$s (met Engels) zijn %2$s. Daarna werkt de herkenning op de telefoon.</string>
     <string name="checking_size">Grootte controleren…</string>
     <string name="email">E-mail</string>
+    <string name="developer_website">Website van de ontwikkelaar</string>
+    <string name="bulgarian_reader_link">Zoek je de gratis Bulgaarse leesapp? → NTM Reader</string>
+    <string name="welcome_developer_credit">Door NTM PLATFORM</string>
 </resources>

@@ -397,4 +397,7 @@
     <string name="ocr_download_body">Keele %1$s OCR-andmed (koos inglise keelega) on %2$s. Seejärel toimub tuvastamine telefonis.</string>
     <string name="checking_size">Suuruse kontrollimine…</string>
     <string name="email">E-post</string>
+    <string name="developer_website">Arendaja veebisait</string>
+    <string name="bulgarian_reader_link">Otsid tasuta bulgaariakeelset lugemisrakendust? → NTM Reader</string>
+    <string name="welcome_developer_credit">Arendaja: NTM PLATFORM</string>
 </resources>

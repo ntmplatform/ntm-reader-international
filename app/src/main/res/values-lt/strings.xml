@@ -401,4 +401,7 @@
     <string name="ocr_download_body">%1$s OCR duomenys (su anglų kalba) užima %2$s. Tada atpažinimas vyksta telefone.</string>
     <string name="checking_size">Tikrinamas dydis…</string>
     <string name="email">El. paštas</string>
+    <string name="developer_website">Kūrėjo svetainė</string>
+    <string name="bulgarian_reader_link">Ieškote nemokamos skaityklės bulgarų kalba? → NTM Reader</string>
+    <string name="welcome_developer_credit">Sukūrė NTM PLATFORM</string>
 </resources>

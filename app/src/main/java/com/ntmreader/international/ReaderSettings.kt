@@ -19,6 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -37,10 +38,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
+internal const val DEVELOPER_WEBSITE_URL = "https://ntmplatform.com/"
 internal const val PRIVACY_URL = "https://ntmplatform.com/en/ntm-reader-international/privacy-policy/"
 
-// TODO(owner): replace with the public repository that holds the complete AGPL-3.0 source of this app.
 internal const val SOURCE_URL = "https://github.com/ntmplatform/ntm-reader-international"
+private const val BULGARIAN_READER_PLAY_URL = "https://play.google.com/store/apps/details?id=bg.krasimira.reader"
 
 /** Grouped settings; each row opens a sheet or dialog. */
 @Composable
@@ -304,12 +306,14 @@ private fun SettingsGroup(title: String, rows: @Composable ColumnScope.() -> Uni
 }
 
 @Composable
-internal fun SettingsRow(label: String, value: String, first: Boolean = false, onClick: () -> Unit) {
+internal fun SettingsRow(label: String, value: String, first: Boolean = false, multiline: Boolean = false, onClick: () -> Unit) {
     val scheme = MaterialTheme.colorScheme
     if (!first) HorizontalDivider(color = if (scheme.surface == Lyra.NightSurface) Lyra.NightVariant else Lyra.Divider)
-    Row(Modifier.fillMaxWidth().height(52.dp).clickable(onClick = onClick).padding(start = 16.dp, end = 12.dp),
+    Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).clickable(onClick = onClick)
+        .padding(start = 16.dp, end = 12.dp, top = 8.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(label, Modifier.weight(1f), style = MaterialTheme.typography.bodyMedium,
+            maxLines = if (multiline) Int.MAX_VALUE else 1, overflow = TextOverflow.Ellipsis)
         if (value.isNotBlank()) Text(value, style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant, maxLines = 1)
         Icon(LyraIcons.ChevronRight, null, Modifier.size(18.dp), tint = Lyra.Read)
     }
@@ -338,6 +342,7 @@ private fun SettingSlider(label: String, current: Float, range: ClosedFloatingPo
 @Composable
 internal fun AboutScreen(onBack: () -> Unit, onLicenses: () -> Unit) {
     val context = LocalContext.current
+    val uriHandler = LocalUriHandler.current
     val scheme = MaterialTheme.colorScheme
     Column(Modifier.fillMaxSize().background(scheme.background).systemBarsPadding()) {
         IconButton(onClick = onBack, modifier = Modifier.padding(start = 4.dp, top = 8.dp)) { Icon(LyraIcons.Back, stringResource(R.string.back)) }
@@ -352,6 +357,14 @@ internal fun AboutScreen(onBack: () -> Unit, onLicenses: () -> Unit) {
             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(scheme.surface)) {
                 SettingsRow(stringResource(R.string.privacy_policy), "", first = true) {
                     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_URL))) }
+                }
+                SettingsRow(stringResource(R.string.developer_website), "ntmplatform.com", multiline = true) {
+                    runCatching { uriHandler.openUri(DEVELOPER_WEBSITE_URL) }
+                }
+                if (AppLanguage.current(context) != "bg") {
+                    SettingsRow(stringResource(R.string.bulgarian_reader_link), "", multiline = true) {
+                        runCatching { uriHandler.openUri(BULGARIAN_READER_PLAY_URL) }
+                    }
                 }
                 SettingsRow(stringResource(R.string.open_source_licenses), "", onClick = onLicenses)
                 SettingsRow(stringResource(R.string.source_code), "AGPL-3.0") {

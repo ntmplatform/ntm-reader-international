@@ -397,4 +397,7 @@
     <string name="ocr_download_body">OCR-data för %1$s (med engelska) är %2$s. Därefter sker igenkänningen på telefonen.</string>
     <string name="checking_size">Kontrollerar storleken …</string>
     <string name="email">E-post</string>
+    <string name="developer_website">Utvecklarens webbplats</string>
+    <string name="bulgarian_reader_link">Letar du efter den kostnadsfria bulgariska läsappen? → NTM Reader</string>
+    <string name="welcome_developer_credit">Av NTM PLATFORM</string>
 </resources>

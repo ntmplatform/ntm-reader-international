@@ -397,4 +397,7 @@
     <string name="ocr_download_body">Të dhënat OCR për %1$s (me anglishten) janë %2$s. Më pas njohja funksionon në telefon.</string>
     <string name="checking_size">Po kontrollohet madhësia…</string>
     <string name="email">E-mail</string>
+    <string name="developer_website">Faqja e zhvilluesit</string>
+    <string name="bulgarian_reader_link">Po kërkoni lexuesin falas në bullgarisht? → NTM Reader</string>
+    <string name="welcome_developer_credit">Nga NTM PLATFORM</string>
 </resources>

@@ -405,4 +405,7 @@
     <string name="ocr_download_body">حجم بيانات OCR لـ %1$s (مع الإنجليزية) هو %2$s. بعدها يعمل التعرّف على الهاتف.</string>
     <string name="checking_size">جارٍ التحقق من الحجم…</string>
     <string name="email">البريد الإلكتروني</string>
+    <string name="developer_website">موقع المطوّر</string>
+    <string name="bulgarian_reader_link">هل تبحث عن قارئ الكتب البلغاري المجاني؟ → NTM Reader</string>
+    <string name="welcome_developer_credit">من NTM PLATFORM</string>
 </resources>

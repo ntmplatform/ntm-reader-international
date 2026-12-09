@@ -397,4 +397,7 @@
     <string name="ocr_download_body">OCR-Date fir %1$s (mat Englesch) sinn %2$s grouss. Duerno fonctionéiert d\'Erkennung um Handy.</string>
     <string name="checking_size">Gréisst gëtt kontrolléiert…</string>
     <string name="email">E-Mail</string>
+    <string name="developer_website">Websäit vum Entwéckler</string>
+    <string name="bulgarian_reader_link">Sicht Dir déi gratis Liesapp op Bulgaresch? → NTM Reader</string>
+    <string name="welcome_developer_credit">Vun NTM PLATFORM</string>
 </resources>

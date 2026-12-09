@@ -397,4 +397,7 @@
     <string name="ocr_download_body">Kielen %1$s OCR-data (englannin kanssa) on kooltaan %2$s. Tunnistus toimii sen jälkeen puhelimessa.</string>
     <string name="checking_size">Tarkistetaan kokoa…</string>
     <string name="email">Sähköposti</string>
+    <string name="developer_website">Kehittäjän verkkosivusto</string>
+    <string name="bulgarian_reader_link">Etsitkö ilmaista bulgariankielistä lukusovellusta? → NTM Reader</string>
+    <string name="welcome_developer_credit">Kehittäjä: NTM PLATFORM</string>
 </resources>

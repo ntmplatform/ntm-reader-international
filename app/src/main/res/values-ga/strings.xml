@@ -403,4 +403,7 @@
     <string name="ocr_download_body">Is é %2$s méid na sonraí OCR do %1$s (le Béarla). Oibríonn an aithint ar an nguthán ansin.</string>
     <string name="checking_size">An méid á sheiceáil…</string>
     <string name="email">Ríomhphost</string>
+    <string name="developer_website">Suíomh gréasáin an fhorbróra</string>
+    <string name="bulgarian_reader_link">An bhfuil an léitheoir Bulgáirise saor in aisce á lorg agat? → NTM Reader</string>
+    <string name="welcome_developer_credit">Le NTM PLATFORM</string>
 </resources>

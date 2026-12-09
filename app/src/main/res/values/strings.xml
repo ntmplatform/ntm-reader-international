@@ -398,4 +398,7 @@
     <string name="ocr_download_body">OCR data for %1$s (with English) is %2$s. Recognition then works on the phone.</string>
     <string name="checking_size">Checking the size…</string>
     <string name="email">E-mail</string>
+    <string name="developer_website">Developer website</string>
+    <string name="bulgarian_reader_link">Looking for the free Bulgarian reader? → NTM Reader</string>
+    <string name="welcome_developer_credit">by NTM PLATFORM</string>
 </resources>

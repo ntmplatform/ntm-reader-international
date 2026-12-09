@@ -397,4 +397,7 @@
     <string name="ocr_download_body">OCR-gögn fyrir %1$s (með ensku) eru %2$s. Eftir það fer greiningin fram í símanum.</string>
     <string name="checking_size">Athuga stærðina…</string>
     <string name="email">Netfang</string>
+    <string name="developer_website">Vefsvæði þróunaraðila</string>
+    <string name="bulgarian_reader_link">Ertu að leita að ókeypis búlgörsku lestrarforriti? → NTM Reader</string>
+    <string name="welcome_developer_credit">Frá NTM PLATFORM</string>
 </resources>

@@ -219,3 +219,12 @@ NTM Reader International 1.0 — състояние и указания (обн�
 към https://github.com/ntmplatform/ntm-reader-international.
 
 [2026-12-09 15:38] Codex, macOS ARM64 — signed release rebuild TESTED. ./build-local.sh lint testDebugUnitTest bundleRelease succeeded. Homebrew JDK 17 keytool and jarsigner verified CN=NTM PLATFORM and the bundle signature. Copied and compared app/build/outputs/bundle/release/app-release.aab and NTM-Reader-International-1.0.aab. SHA-256 4b5603b05cc40583af7fcda73a911470e822ec3b9f367d5949da1607b0051151. Logs .scratch/codex/signing/rebuild-public*.log. The AAB stays local under .gitignore.
+
+[2026-12-09 21:02] Codex, macOS ARM64 — developer website and Welcome attribution implemented in all 45 configured UI languages (44 reading languages); About Play Store link is conditional on a non-Bulgarian interface. Validated locale resource coverage and XML, and ran git diff --check. Starting lint, JVM tests and debug/release packaging. Log .scratch/codex/signing/website-build.log.
+
+[2026-12-09 21:06] Codex, macOS ARM64 — the Drive build reported :app:testDebugUnitTest FAILED and lint threads remained stalled in file reads. Stopped the Drive invocation after preserving website-build.log and website-gradle-threads.log. Retrying the same tasks offline from the local source snapshot recorded in website-local-path.txt. The retry has passed testDebugUnitTest and lint; release packaging is still running. Existing source URL updates in LICENSES.md, play/STORE_LISTING.md and tools/make_licenses.py are included in the requested git add -A.
+
+[2026-12-09 21:07] Codex, macOS ARM64 — About/Welcome website links and signed website APK TESTED by build and signature checks. ./build-local.sh lint testDebugUnitTest assembleDebug assembleRelease bundleRelease --offline succeeded in a local snapshot outside Drive. JVM results: 44 tests, 0 failures, 0 errors, 0 skipped. JDK 17 keytool/jarsigner and Android SDK apksigner verified CN=NTM PLATFORM and matching certificates. Copied and compared the root APK and AAB. SHA-256:
+31e78ebaca753e31b91ce2e5792c850b258256215c06d8087372adc62c5f661c  NTM-Reader-International-1.0-release.apk
+d16692749e67977246c4c47b67772966e0a0364befbf49892e4acdb51859e941  NTM-Reader-International-1.0.aab
+Logs: .scratch/codex/signing/website-*.log. No device was connected; UI taps were not exercised. Website upload was outside this task.

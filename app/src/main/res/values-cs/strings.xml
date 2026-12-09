@@ -401,4 +401,7 @@
     <string name="ocr_download_body">Data OCR pro %1$s (s angličtinou) mají velikost %2$s. Rozpoznávání pak funguje v telefonu.</string>
     <string name="checking_size">Zjišťuje se velikost…</string>
     <string name="email">E-mail</string>
+    <string name="developer_website">Web vývojáře</string>
+    <string name="bulgarian_reader_link">Hledáte bezplatnou čtečku v bulharštině? → NTM Reader</string>
+    <string name="welcome_developer_credit">Od NTM PLATFORM</string>
 </resources>

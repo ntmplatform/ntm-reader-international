@@ -397,4 +397,7 @@
     <string name="ocr_download_body">OCR-data for %1$s (med engelsk) fylder %2$s. Derefter foregår genkendelsen på telefonen.</string>
     <string name="checking_size">Tjekker størrelsen…</string>
     <string name="email">E-mail</string>
+    <string name="developer_website">Udviklerens websted</string>
+    <string name="bulgarian_reader_link">Leder du efter den gratis bulgarske læser? → NTM Reader</string>
+    <string name="welcome_developer_credit">Af NTM PLATFORM</string>
 </resources>

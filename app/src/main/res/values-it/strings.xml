@@ -399,4 +399,7 @@
     <string name="ocr_download_body">I dati OCR per %1$s (con l\'inglese) occupano %2$s. Il riconoscimento funziona poi sul telefono.</string>
     <string name="checking_size">Verifica delle dimensioni…</string>
     <string name="email">E-mail</string>
+    <string name="developer_website">Sito web dello sviluppatore</string>
+    <string name="bulgarian_reader_link">Cerchi il lettore gratuito in bulgaro? → NTM Reader</string>
+    <string name="welcome_developer_credit">Di NTM PLATFORM</string>
 </resources>
