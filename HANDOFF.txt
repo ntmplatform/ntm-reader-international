@@ -207,3 +207,15 @@ NTM Reader International 1.0 — състояние и указания (обн�
 [2026-12-09 15:27] Codex, macOS ARM64 — GitHub publication, IN PROGRESS. GitHub HTTPS login verified with gh auth status. Initialized main and updated .gitignore for local build and signing files. Next: stage and verify initial snapshot, then push and update the source URL. No app build run for this publication checkpoint.
 
 [2026-12-09 15:28] Codex, macOS ARM64 — GitHub publication, TESTED for initial push; source-link update IMPLEMENTED, NOT VERIFIED remotely. Initial commit 678df0c pushed to main and verified with gh repo view and gh api contents. Updated NOTICE and app/src/main/java/com/ntmreader/international/ReaderSettings.kt; git diff --check passed. No APK/AAB rebuilt for this URL change. Next: push source-link commit and compare remote files.
+
+[2026-12-09 15:28] Codex, macOS ARM64 — GitHub publication and source URL TESTED. Both repos are PUBLIC on main via gh repo view; gh api contents reported 16 root entries for KRASIMIRA (596b856) and 26 for International. International commit 3878074 is on remote main; gh api with raw content and cmp matched NOTICE and ReaderSettings.kt to local files. Git working trees were clean before this local checkpoint. No APK/AAB rebuilt because this task covered publication and source URL only.
+
+[2026-12-09 15:35] Codex, macOS ARM64 — signed release rebuild, IN PROGRESS. Running ./build-local.sh lint testDebugUnitTest bundleRelease. Log .scratch/codex/signing/rebuild-public.log.
+
+## Постоянно правило за всеки бъдещ Codex run
+
+След всяка промяна в кода на проекта задължително изпълни
+`git add -A && git commit -m "описание на промяната" && git push`
+към https://github.com/ntmplatform/ntm-reader-international.
+
+[2026-12-09 15:38] Codex, macOS ARM64 — signed release rebuild TESTED. ./build-local.sh lint testDebugUnitTest bundleRelease succeeded. Homebrew JDK 17 keytool and jarsigner verified CN=NTM PLATFORM and the bundle signature. Copied and compared app/build/outputs/bundle/release/app-release.aab and NTM-Reader-International-1.0.aab. SHA-256 4b5603b05cc40583af7fcda73a911470e822ec3b9f367d5949da1607b0051151. Logs .scratch/codex/signing/rebuild-public*.log. The AAB stays local under .gitignore.
