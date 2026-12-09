@@ -1,0 +1,207 @@
+NTM Reader International 1.0 — състояние и указания (обновява се след всеки етап/тест)
+====================================================================================
+Задание: ../PROMPT_NTM_INTERNATIONAL.md (пълното). План: ../PLAN_MULTILINGUAL.md.
+Изходен проект (само за четене): ../KRASIMIRA (NTM Reader 1.2, bg.krasimira.reader).
+Неговият handoff е копиран в docs/SOURCE_HANDOFF_NTM_Reader_1.2.txt.
+
+СРЕДА
+    ./build-local.sh lint testDebugUnitTest assembleDebug assembleDebugAndroidTest
+    adb=$HOME/Library/Android/sdk/platform-tools/adb
+    $adb -s emulator-5554 install -r -g app/build/outputs/apk/debug/app-debug.apk
+    $adb -s emulator-5554 install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk
+    $adb -s emulator-5554 shell am instrument -w -r -e piper true -e edge true \
+        com.ntmreader.international.test/androidx.test.runner.AndroidJUnitRunner
+  NDK r28c (за native/): ../KRASIMIRA/.scratch/djvu/android-ndk-r28c
+
+ДНЕВНИК
+[2026-12-08 13:40] Етап 1 — копие и преименуване. ГОТОВО И ТЕСТВАНО.
+  - Копиран KRASIMIRA (без build/, .gradle/, .scratch/, *.apk, логове, снимки).
+    Махнати: „Claude outputs“ (копия на дизайна). Запазена: play/ (документи за Play).
+  - applicationId/namespace com.ntmreader.international; Kotlin пакети
+    com.ntmreader.international(.ui, .ui.theme); versionCode 1, versionName 1.0;
+    label „NTM Reader International“; rootProject NTMReaderInternational.
+  - JNI: DjVu/MOBI .so бяха вързани към bg.krasimira.reader → компилирани наново от
+    native/djvu и native/mobi с имена Java_com_ntmreader_international_* и библиотеки
+    libntm_djvu.so / libntm_mobi.so (arm64-v8a, x86_64).
+  - Тест: lint OK, JVM 33/33, instrumented OK (13 tests, 69.6 s) на emulator-5554,
+    инсталирано до NTM Reader 1.2 (двата пакета съжителстват).
+  СЛЕДВА: изнасяне на низовете (B1), паралелно: проучване на лицензите на гласовете,
+  проверка на каталозите на живо, eSpeak NG за be/mk/la.
+
+[2026-12-08 14:40] Етапи B1 (част), B3, C, D, E — код написан, компилира, JVM 32/32 (старите тестове, обновени).
+  Паралелни задачи (готови):
+  - native/espeak: espeak-ng 1.52.0, libntm_espeak.so (arm64/x86_64), JNI EspeakNative.init/synth/release;
+    данни за 11 гласа (be mk la id ur sq ca lb tr sr bs) в assets/espeak/espeak-ng-data.tar.bz2 (977 KB, вграден).
+  - assets/voices/catalog.json: 107 гласа / 44 езика, Piper rev 7e394cbe…; docs/VOICES_LICENSES.md (77 изключени
+    Piper гласа с причини). Kokoro превключен на int8 архива (132 MB, sha 72c34723…).
+  - assets/catalogs/catalogs.json + CATALOGS_STATUS.md + фикстури в test/resources/opds/.
+  Код: L10n.kt (UserError/fail/ensure, AppLanguage — 45 езика, English по подразбиране, AppCompat per-app locales,
+  locales_config.xml), MainActivity/ImportActivity → AppCompatActivity, тема Theme.Ntm. Изнесени низове: всички
+  екрани, VM, услуги, грешки (values = EN, values-bg = BG). Speech.kt без Edge (A3), облачните двигатели по локал;
+  OfflineVoices.kt (Piper/Coqui/Kokoro/eSpeak от каталога, SHA-256, Wi-Fi only, размер); VoiceChoice (ранг, ar →
+  системен глас); SampleSentences (44). BookLanguage + LanguageDetector (собствен код) + TextSegmenter (ICU
+  BreakIterator, без findAll!) + TextDecoding (по писменост). Room v3: Book.language (миграция 2→3). OCR по език
+  (tessdata_fast, размер преди изтегляне). CatalogLibrary + Opds2 + http→https за същия хост + charset за каталог;
+  средният раздел = име на избрания каталог; превключвател по езици; авторски права за всеки каталог.
+  ReaderSettings: Език, Изтеглени гласове, OCR по език, речник по език, Каталози (скриване/преименуване),
+  Лицензи с отворен код, Изходен код (SOURCE_URL — TODO на собственика), About.
+  СЛЕДВА: нови JVM тестове (G), instrumented, превод на 42 езика, лицензни документи, release/AAB, снимки, README.
+
+[2026-12-08 15:58] Codex, macOS arm64 — начален преглед A–G, IN PROGRESS.
+  - Актуалната папка е достъпна. Няма Git. PROMPT_CODEX_CONTINUE.md и AGENTS.md са прочетени от Drive; локално липсват. Google Drive работи и файловете са четими; краят на синхронизацията не е потвърден. lsof на корена не показва паралелен редактор.
+  - A: AGPL, NOTICE, списъци с лицензи и екран са налични; проверката на източниците остава. Публичният URL е блокиран от липсата на адрес от собственика.
+  - B: налични са 44 именувани езика, сръбски с две писмености (45 избора), плюс папка values-sr за резервен локал. Всеки набор има 390 от 391 ключа; предстои проверка на изключенията, преводите и RTL.
+  - C/D/E: има код за език на книга, OCR, гласове и OPDS, и по-нови тестове след стария дневник; IMPLEMENTED, NOT VERIFIED по текущите файлове. Предстои проверка на поведение и покритие.
+  - F: има документи за лицензи, поверителност и подписване. README още е за 1.2; предстои проверка на магазинните текстове и unsigned AAB.
+  - G: adb devices -l не показва устройство; SDK и Homebrew JDK 17 са налични. Следва базово изграждане с ./build-local.sh lint testDebugUnitTest assembleDebug assembleDebugAndroidTest и отделно bundleRelease; логове в .scratch/codex/.
+
+[2026-12-08 15:58] Codex, macOS arm64 — G, IN PROGRESS.
+  - Създадена отделна конфигурация .scratch/codex/avd/NTMInternational.avd/config.ini по наличния Android 37 Google APIs образ. Изходният AVD остава само за четене. Следва зареждане и проверка на APK.
+
+[2026-12-08 15:58] Codex, macOS arm64 — B2/G, IN PROGRESS. python3 tools/check_translation.py app/src/main/res/values-*/strings.xml: exit 0. Отчет .scratch/codex/translations.log. Следва проверка на JVM резултата и преглед на преводите.
+
+[2026-12-08 15:59] Codex, macOS arm64 — B2/G, IN PROGRESS.
+  - Добавен TRANSLATION_REVIEW.md с връзка към пълния набор за всеки езиков вариант; обновен README.md на EN/BG, премахнати инструкциите за Edge и описани актуалните езици, гласове и OPDS.
+  - Автоматичната проверка на преводите е успешна; прегледът от носители остава отворен. Следва потвърждение на базовото изграждане и Android тестовете.
+
+[2026-12-08 15:59] Codex, macOS arm64 — C4, IMPLEMENTED, NOT VERIFIED.
+  - Бутонът OCR в плейъра показва същия диалог за размер и потвърждение като Настройки, според езика на книгата. Пътища app/src/main/java/com/ntmreader/international/ReaderSettings.kt и ui/PlayerScreen.kt. Следва повторно компилиране и тест.
+
+[2026-12-08 16:00] Codex, macOS arm64 — G, TESTED (базова версия), B3/B4 IN PROGRESS.
+  - Базовата команда ./build-local.sh lint testDebugUnitTest assembleDebug assembleDebugAndroidTest приключи успешно за 1m37s; JVM 44/44. Лог .scratch/codex/baseline.log; отчети app/build/reports/.
+  - Първият Android тест за арабски се провали: Activity използва en_US при запазена стойност ar. В L10n.kt добавен Android LocaleManager за прилагане при липса на активен AppCompat делегат, като изборът в Settings продължава през AppCompat.
+  - Предходният опит за C4 спря в скрипта преди запис; поправен в следващата команда и файловете съдържат OcrDownloadDialog. Следва пълно повторно изграждане.
+
+[2026-12-08 16:01] Codex, Android 37 ARM64 — G, базов Android тест FAILED.
+  - adb -s emulator-5554 install -r -g app/build/outputs/apk/debug/app-debug.apk и adb -s emulator-5554 install -r app/build/outputs/apk/androidTest/debug/app-debug-androidTest.apk: успешни.
+  - adb -s emulator-5554 shell am instrument -w -r com.ntmreader.international.test/androidx.test.runner.AndroidJUnitRunner: 12 успешни, 1 провален (арабски), 1 пропуснат по условие (изтегляне на гласове). Лог .scratch/codex/device.log. Следва потвърждение на поправката с новите APK.
+  - README.md: коригирано е, че пакетът е отделен и има общ OPDS интерфейс.
+
+[2026-12-08 16:01] Codex, macOS arm64 — F/G, FAILED, поправка в процес.
+  - ./build-local.sh lint testDebugUnitTest assembleDebug assembleDebugAndroidTest bundleRelease: R8 отказа при дублиран Android XmlPullParser в kxml2. Лог .scratch/codex/final-build.log.
+  - app/build.gradle.kts: kxml2 остава само за JVM тестовете. BookExtraction.kt и Opds.kt използват XmlPullParserFactory и Android доставя parser при изпълнение. Повтаря се цялото изграждане.
+
+[2026-12-08 16:02] Codex, Android 37 ARM64 — B4/D4/G, IN PROGRESS.
+  - Арабският тест мина след поправката (код 0 в .scratch/codex/device-final.log). LocaleDeviceTest.kt включва вече и урду. VoiceDeviceTest.kt проверява най-високо класирания модел от всеки наличен двигател за избраните езици. Следва изграждане и Android тест на новия тестов APK.
+  - F: targetSdk 37 надхвърля публикувания минимум API 36 за нови мобилни приложения. https://support.google.com/googleplay/android-developer/answer/11926878
+
+[2026-12-08 16:02] Codex, macOS arm64 — E3, проверени живи HTTP отговори с по една curl заявка на URL извън тестовете. Отчет .scratch/codex/catalog-live.tsv. Следва проверка на съдържанието и статуса.
+
+[2026-12-08 16:02] Codex, macOS arm64 — C1, IMPLEMENTED, NOT VERIFIED.
+  - Library.kt и ReaderViewModel.kt: ръчната смяна на езика задава езика и нулира стария глас в един UPDATE, запазвайки текущата скорост. ReaderSmokeTest.kt проверява немски при импорт, ръчен избор на италиански и запазена скорост. Следва пълно преизграждане и Android тест.
+
+[2026-12-08 16:03] Codex, macOS arm64 — E3 TESTED.
+  - 44 конфигурирани публични URL с по една ръчна curl заявка; 40 валидни Atom/OPDS JSON отговора. Gallica/ManyBooks HTTP 403, Feedbooks 404, Standard Ebooks 401; вече изключени по подразбиране. Bloom е пропуснат поради изискван ключ. CATALOGS_STATUS.md обновен. Сурови отговори в .scratch/codex/catalog-*.body.
+
+[2026-12-08 16:03] Codex, macOS arm64 — A1/F IN PROGRESS.
+  - OpenSource.kt, LICENSES.md и NOTICE: kXML 2 вече е отбелязан като тестова зависимост и е премахнат от списъка на включените в Android приложението компоненти. Следва финално изграждане.
+
+[2026-12-08 16:04] Codex, macOS arm64 — F, предварителен AAB.
+  - След отстраняване на конфликта XmlPullParser bundleRelease създаде app/build/outputs/bundle/release/app-release.aab. jarsigner -verify проверява, че няма подпис. Стартира финално изграждане с последните C1, A1 и тестови промени.
+
+[2026-12-08 16:05] Codex, Android 37 ARM64 — B3/B4/D/G TESTED за междинната версия.
+  - adb -s emulator-5554 shell am instrument -w -r -e voices en,bg,es,ga -e piper true com.ntmreader.international.test/androidx.test.runner.AndroidJUnitRunner: OK, 14 теста за 251.175 s; .scratch/codex/device-final.log. Минаха арабски RTL и повторно отваряне, вградени гласове и изтегляне/синтез с избраните модели. Следва тест на последните C1 и XML промени с новия APK.
+  - zipalign -c -P 16 4 app/build/outputs/apk/debug/app-debug.apk: exit 0. Междинният AAB мина unzip -tq. Системният jarsigner не намери JDK; Homebrew OpenJDK 17 jarsigner -verify върна „jar is unsigned“. Финалният AAB ще се провери след изграждането.
+  - fileproviderctl evaluate HANDOFF.txt: isUploading=1, isUploaded=0. Локалният дневник е потвърден, облачната версия още изостава.
+
+[2026-12-08 16:06] Codex, macOS arm64 — G, финален debug APK.
+  - cp -n app/build/outputs/apk/debug/app-debug.apk NTM-Reader-International-1.0.apk; cmp -s потвърди идентичност. aapt dump badging: com.ntmreader.international, versionCode 1, versionName 1.0. И двата финални debug APK са инсталирани успешно на emulator-5554; понастоящем се събират снимки.
+
+[2026-12-08 16:07] Codex, macOS arm64 — F/G, финално изграждане TESTED.
+  - ./build-local.sh lint testDebugUnitTest assembleDebug assembleDebugAndroidTest bundleRelease: BUILD SUCCESSFUL, 2m26s, .scratch/codex/acceptance-build.log. 44/44 JVM теста, app/build/reports/tests/testDebugUnitTest/; lint отчет app/build/reports/lint-results-debug.html.
+  - Финалният app/build/outputs/bundle/release/app-release.aab мина unzip -tq и е неподписан според Homebrew OpenJDK 17 jarsigner. APK zipalign -c -P 16 4 е успешен. Хешове .scratch/codex/artifacts.log.
+  - A1/F: tools/make_licenses.py и LICENSES.md уточняват, че URL е примерен и източникът предстои да бъде публикуван от собственика. play/STORE_LISTING.md описва атрибуцията на разпространяваните модели. Следва пълният тест на емулатор.
+
+[2026-12-08 16:08] Codex, Android 37 ARM64 — B4/G, TESTED (снимки и пакети).
+  - python3 .scratch/codex/screenshots.py: 18 PNG (900×1600) в design/screenshots-international/, по три екрана за en, bg, ar, zh-Hans, de и ur. Контактен лист .scratch/codex/contact.png е прегледан визуално. Арабски и урду са огледални.
+  - adb -s emulator-5554 install -r ../KRASIMIRA/NTM-Reader-1.2.apk: успешно; adb shell pm list packages показва bg.krasimira.reader и com.ntmreader.international едновременно. .scratch/codex/side-by-side.log. Изходният проект остана само за четене.
+  - ./build-local.sh lint: 0 грешки, 67 предупреждения. Следва крайният Android тест; сесията е .scratch/codex/acceptance-device.log.
+
+[2026-12-08 16:09] Codex, macOS arm64 — F, документация TESTED за локалните връзки.
+  - play/GOOGLE_PLAY_TASKS.md и play/privacy-policy-{bg,en}.md са исторически материали за 1.2 и вече сочат актуалните RELEASE.md, PRIVACY.md и STORE_LISTING.md. Юридическите полета и публичните адреси остават за собственика.
+
+[2026-12-08 16:11] Codex, Android 37 ARM64 — D4, IN PROGRESS.
+  - Проверени с curl HEAD всички 64 различни файла за 48 двойки език/двигател (около 2.79 GB, без повторения). 64/64 HTTP 200. Не е изпълнен синтез чрез тази проверка. .scratch/codex/model-endpoints.tsv.
+  - VoiceDeviceTest.kt: тестовият пакет подготвя общите Piper данни веднъж, после изтегля различните модели на групи до шест, с нормалната SHA-256 проверка на приложението. Синтезът остава последователен. Следва изграждане на тестовия APK и опит с voices all.
+
+[2026-12-08 16:11] Codex, macOS arm64 — D4, тестов APK.
+  - ./build-local.sh lint assembleDebugAndroidTest: успешно (13 s), .scratch/codex/voice-test-build.log. Уточнен е критерият за валидно аудио: непразен файл и 0.5–30 s. Повтаря се изграждането на тестовия APK.
+
+[2026-12-08 16:12] Codex, macOS arm64 — D4/F, текущ тест.
+  - ./build-local.sh lint assembleDebugAndroidTest: успешно (10 s) след уточнената проверка на аудио. .scratch/codex/voice-test-final-build.log. Потребителските APK/AAB са същите, промяната е само в инструменталния APK.
+  - RELEASE.md е обновен с размера на неподписания AAB и провереното изискване за SDK. След приключване на текущия тест се добавят снимки на плейъра със синтетична тестова книга и следва пълният тест на гласове.
+
+[2026-12-08 16:12] Codex, Android 37 ARM64 — C1/B4/D4/G, TESTED за избраните модели.
+  - adb -s emulator-5554 shell am instrument -w -r -e voices en,bg,es,ga -e piper true com.ntmreader.international.test/androidx.test.runner.AndroidJUnitRunner: OK, 15/15 за 295.445 s. .scratch/codex/acceptance-device.log. Минаха смените на език на книга, RTL на ар/урду, локални гласове и избраните Piper/Kokoro/Coqui модели. Предстои разширеният тест за целия каталог.
+
+[2026-12-08 16:14] Codex, Android 37 ARM64 — G, снимки на плейъра TESTED, D4 започва широк тест.
+  - В дизайна са добавени шест *-player.png от плейъра със синтетична англоезична книга (внесена чрез системния файл-избирател). Първият автоматичен file:// опит не създаде книга, ползван е нормалният път Choose books. .scratch/codex/player-screenshots.log.
+  - Започва adb -s emulator-5554 shell am instrument -w -r -e voices all -e class com.ntmreader.international.VoiceDeviceTest com.ntmreader.international.test/androidx.test.runner.AndroidJUnitRunner. Лог .scratch/codex/voices-all.log. Около 2.79 GB общо, някои модели вече са налични от избрания тест.
+
+[2026-12-08 16:14] Codex, macOS arm64 — F, поверителност IN PROGRESS.
+  - PRIVACY.md описва заявката за размер на OCR, обработката от системния TTS и изпращането на текст към избран външен доставчик. Черновата за Data safety различава правилата на Play за collection и sharing и оставя сроковете на доставчиците непотвърдени. https://support.google.com/googleplay/android-developer/answer/10787469
+
+[2026-12-08 16:16] Codex, macOS arm64 — F/G, финална Gradle проверка TESTED.
+  - ./build-local.sh lint testDebugUnitTest assembleDebug assembleDebugAndroidTest bundleRelease: BUILD SUCCESSFUL, 3 s с актуалния тестов пакет. .scratch/codex/final-check.log. EN/BG заглавията и кратките описания са в лимитите 30/80 знака.
+  - Потвърдени са 24 PNG в design/screenshots-international/ и визуално прегледан контактен лист. Широкият тест на гласове продължава на emulator-5554.
+
+[2026-12-08 16:17] Codex, macOS arm64 — F, TESTED.
+  - Проверени 32 ELF библиотеки в крайния AAB. И двете ABI са включени, всички LOAD сегменти са подравнени на 16 KiB. Не са намерени записи за подпис. .scratch/codex/artifacts.log. Кореновият APK съвпада с app/build/outputs/apk/debug/app-debug.apk.
+
+[2026-12-08 16:20] Codex, Android 37 ARM64 — D4, IN PROGRESS.
+  - Широкият VoiceDeviceTest продължава. adb shell run-as com.ntmreader.international ls files/models показва 33 завършени директории с модели или данни. Още няма резултат за широкия синтез. Прилагат се проверките за SHA-256, непразен аудио файл и 0.5–30 s.
+  - File Provider показва hasUnresolvedConflicts=0, isUploading=1, isUploaded=0 за HANDOFF.txt. Облачната версия още не е потвърдена.
+
+[2026-12-08 16:22] Codex, Android 37 ARM64 — D4, FAILED, поправка в процес.
+  - Широкият тест изтегли моделите. Процесът прекъсна при френския Kokoro: SIGABRT Failed to set eSpeak-ng voice. Логове .scratch/codex/voices-all.log, voice-crash.log и voice-engine.log.
+  - OfflineVoices.kt: френското име е fr според разархивираните гласове. Бразилски португалски използва pt-BR. Инстанцията на Kokoro се преизползва по папка и език, за да следва фонемизаторът текущия избор. VoiceDeviceTest.kt записва език и глас при синтез. Следва изграждане и повторен широк тест с вече изтеглените модели.
+
+[2026-12-08 16:26] Codex, macOS arm64 — D4/F/G, изграждане TESTED.
+  - След поправката на Kokoro: ./build-local.sh lint testDebugUnitTest assembleDebug assembleDebugAndroidTest bundleRelease приключи успешно за 3m41s. .scratch/codex/kokoro-build.log. Подменен е само предишният генериран APK (разпознат по хеш) с новия идентичен на app-debug.apk.
+  - Новите APK/AAB минаха zipalign/unzip и AAB остава неподписан. Хешове .scratch/codex/final-artifacts.log. Проверката на емулатора продължава в .scratch/codex/kokoro-device.log.
+  - По заявка на собственика стартиран ffplay прозорец NTM Reader International — emulator-5554 чрез adb exec-out screenrecord --output-format=h264. CoreGraphics потвърди прозореца, а Android тестът продължаваше. README.md съдържа стартиране на AVD с прозорец и команди за тестовете.
+
+[2026-12-08 16:29] Codex, macOS arm64 и Android 37 ARM64 — финален отчет A–G.
+  - G TESTED: adb -s emulator-5554 shell am instrument -w -r -e voices all -e piper true com.ntmreader.international.test/androidx.test.runner.AndroidJUnitRunner мина с 15/15 за 241.051 s. .scratch/codex/kokoro-device.log. .scratch/codex/kokoro-voice-cases.log съдържа 60 синтеза, включително френския Kokoro, бразилски португалски и eSpeak. Финалният Gradle build с lint и 44/44 JVM теста е в .scratch/codex/kokoro-build.log. Приложението е отворено на същия емулатор след Android тестовете.
+  - A/F: изграден debug APK NTM-Reader-International-1.0.apk и неподписан AAB app/build/outputs/bundle/release/app-release.aab. Изходният AGPL адрес, данните за поверителност и публикуването очакват собственика. Пълният преглед за издание не е завършен.
+  - B: 44 езика и 45 интерфейсни локала, структурно проверени. Езиковата редакция от носители остава отворена. 24 PNG в design/screenshots-international/.
+  - C/D/E: приемателните тестове минаха. Azure, Google Cloud TTS и ElevenLabs не са проверени на живо без ключове. Изпробвани са най-високо класираните модели от всеки наличен двигател за съответния език, а не всеки алтернативен глас. Четирите недостъпни каталога остават изключени по подразбиране.
+  - HANDOFF.txt е записан локално. Проверка с fileproviderctl evaluate и Drive метаданни показва качване в изчакване и старата облачна версия. Клиентът регистрира rateLimitExceeded. Следва потвърждение на облачната синхронизация, когато ограничението отпадне.
+
+[2026-12-08 16:52] Codex, macOS arm64 — лого за двата APK по ново указание на собственика, IMPLEMENTED, NOT VERIFIED. Добавени официалната квадратна икона в drawable-nodpi/ntm_logo.png, жълтият монограм в mipmap-* и фонът в values/colors.xml. AppLogo е обновено в ui/BookCover.kt. Следва изграждане и проверка. Няма Git.
+
+[2026-12-08 16:55] Codex — проверка на логото: първият lint/JVM/assemble опит спря в изчакване на dataless Android тестов файл от Drive и беше прекратен. .scratch/codex/logo-update/build.log. Повторение на assembleDebug с локално кешираните зависимости.
+
+[2026-12-08 17:00] Codex, macOS arm64 и Android 37 — лого и стартови надписи TESTED. International използва launcher_name = NTM Reader In в MainActivity, KRASIMIRA показва NTM Reader. Източникът на ресурсите е ../NTM-SITE/ЛОГО/PNG, официална квадратна икона и жълт монограм. Пълният Gradle build остана блокиран при достъп до dataless файлове на Drive, документирано в .scratch/codex/logo-update/{final-build,hydration}.log. Обновени са графичните ресурси и стартовите метаданни на предишните тествани APK чрез aapt2 convert, zipalign и apksigner с текущия debug ключ. DEX, нативните библиотеки и останалите assets са проверени по CRC и размер. И двата APK са инсталирани с adb install -r и проверени на emulator-5554. Снимка с двата точни надписа: .scratch/codex/logo-update/launcher-crop.png. Старите APK са запазени като previous.apk в папките с отчетите. Локалните файлове са налични и чакат качване в Drive.
+
+[2026-12-08 17:04] Codex, macOS arm64 и Android 37 — предаване на NTM Reader International 1.0.
+  - Работете в текущата папка Google Drive / TEXT TO AUDIO / NTM Reader International. AGENTS.md и ../PROMPT_NTM_INTERNATIONAL.md описват проекта. За българското приложение вижте ../KRASIMIRA/CLAUDE_HANDOFF.txt. Няма Git.
+  - Текущият пакет е com.ntmreader.international, versionName 1.0, versionCode 1. APK за инсталиране е NTM-Reader-International-1.0.apk. SHA-256 3bc8ca750321e171a0b4644a422e00fce00b63035eec0d066fd9af67c92e1065.
+  - Логото е от ../NTM-SITE/ЛОГО/PNG. app/src/main/res/drawable-nodpi/ntm_logo.png е официалната квадратна икона. app/src/main/res/mipmap-*/ic_launcher_foreground.png и values/colors.xml задават жълтия монограм и черния фон. app/src/main/AndroidManifest.xml задава @string/launcher_name на MainActivity. Низът в app/src/main/res/values/strings.xml е NTM Reader In. Пълното име остава NTM Reader International в самото приложение. Ранният запис за AppLogo описва междинна промяна. В окончателния ui/BookCover.kt е възстановена предишната компоновка и тя зарежда обновения ресурс.
+  - Последният пълен Gradle build е от 16:26, преди ребрандирането. Минаха lint, 44/44 JVM теста и 15/15 Android теста с 60 синтеза. Логове .scratch/codex/kokoro-build.log, kokoro-device.log и kokoro-voice-cases.log. Текущият app/build/outputs/bundle/release/app-release.aab е неподписан и е от този по-ранен build.
+  - След ребрандирането пълният Gradle build е блокиран при четене на файлове, които Google Drive още не е изтеглил локално. Опити и диагностика в .scratch/codex/logo-update/{build,assemble,final-build,hydration}.log. Кореновият APK е обновен от предишния тестван APK чрез aapt2 convert, zipalign и apksigner. Проверени са DEX, нативните библиотеки и assets по CRC и размер. zipalign -c -P 16 4, apksigner verify и adb -s emulator-5554 install -r са успешни. Проверени са новото лого в приложението и иконата с надпис NTM Reader In в списъка с приложения. Снимка .scratch/codex/logo-update/launcher-crop.png. Резервният предишен APK е .scratch/codex/logo-update/previous.apk.
+  - Следваща стъпка: потвърдете, че нужните файлове от .scratch/codex/logo-update/hydration.log са достъпни, после изпълнете ./build-local.sh lint testDebugUnitTest assembleDebug assembleDebugAndroidTest bundleRelease. Инсталирайте получения APK на emulator-5554, проверете логото и надписа, пуснете инструменталния тест и чак след проверка заменете кореновия APK с новия Gradle файл. Проверете и обновения неподписан AAB. Данните на емулатора се пазят в .scratch/codex/avd, а командите са в README.md.
+  - За издание остават публичният AGPL адрес, полетата за поверителност, прегледът на преводите от носители и живата проверка на Azure, Google Cloud TTS и ElevenLabs с ключове на собственика.
+
+[2026-12-09 13:32] Codex — наблюдаван тест на 44 езика на emulator-5554. Книги и извлечени откъси в .scratch/codex/live-44. Следят се видима смяна на локала, импорт през ImportActivity и 40 s PLAYING с напредък на позицията във всяка книга.
+
+[2026-12-09 13:48] Codex, Android 37 ARM64 — наблюдаван тест на 44 езика, IN PROGRESS.
+  - По указание на собственика след английския целта е 15 s. Скрипт .scratch/codex/live-44/run.py, конзола run.log, записи results.jsonl. Книгите са изтеглени и подготвени като FB2 откъси с изричен език. Смяната на локала и импортът се виждат на emulator-5554. До полски включително има 22 отчетени сесии. Испанският ще се повтори заради английско издателско въведение в първата проба.
+  - Арабският започна след ръчен избор на офлайн ClArTTS и достигна 15.4 s. При хинди, индонезийски и урду са записани временни прекъсвания. Екранът е задържан включен, предишната настройка е в stay-on-before.txt. Terminal показва пълните имена чрез language-names.py. Следва румънски и останалите по ред.
+
+[2026-12-09 14:01] Codex, Android 37 ARM64 — наблюдаван тест на възпроизвеждането TESTED.
+  - Всички 44 езика на emulator-5554 достигнаха поне 15 s Android MediaSession PLAYING и имаха промяна на позицията. Езиците на книгите са сверени с базата на приложението. 45 отчетени опита, включително повторението на испански с първата глава на „Дон Кихот“ (15.1 s). Английският изигра 40.1 s преди смяната на целта.
+  - Арабският първоначално не започна. След ръчен избор на ClArTTS изигра 15.4 s. При хинди, индонезийски, урду и турски е отчетено временно прекъсване преди достигане на целта. Измерването е натрупано време на възпроизвеждане.
+  - Команда python3 -u .scratch/codex/live-44/run.py 2 и повторение python3 -u .scratch/codex/live-44/run.py 4 4. Подробен отчет за всеки език, глас, книга и адрес в .scratch/codex/live-44/REPORT.txt. Конзолата е run.log, суровите измервания са results.jsonl. Настройката на емулатора за задържане на екрана е възстановена. Финалното възпроизвеждане е поставено на пауза.
+
+[2026-12-09 14:27] Codex, macOS ARM64 — release signing, IN PROGRESS. Added upload signing config in app/build.gradle.kts. Running ./build-local.sh lint testDebugUnitTest assembleDebug assembleDebugAndroidTest bundleRelease. Log .scratch/codex/signing/build.log.
+
+[2026-12-09 14:31] Codex, macOS ARM64 — first International build stopped while KSP read its Google Drive incremental cache. Preserved previous app/build under .scratch/codex/signing and restarting from fresh build outputs. Log .scratch/codex/signing/build-retry.log.
+
+[2026-12-09 14:35] Codex, macOS ARM64 — JVM tests TESTED (44 passed, no failures or skips) and assembleDebug completed. assembleDebugAndroidTest also completed. Release optimization and packaging still in progress.
+
+[2026-12-09 14:37] Codex, macOS ARM64 — bundleRelease and signReleaseBundle passed. keytool -printcert -jarfile and jarsigner -verify confirmed the expected upload certificate (CN=NTM PLATFORM). Copied NTM-Reader-International-1.0.aab to the project root and verified identical bytes. Gradle log .scratch/codex/signing/build-retry.log. The original lint workers stalled in file reads on Drive. Running ./build-local.sh lint --offline separately.
+
+[2026-12-09 14:40] Codex, macOS ARM64 — upload signing TESTED. app/build.gradle.kts uses NTM_UPLOAD_* and conditionally assigns upload for release. ./build-local.sh lint testDebugUnitTest assembleDebug assembleDebugAndroidTest bundleRelease completed all packaging tasks and 44/44 JVM tests. Lint finished successfully on the separate ./build-local.sh lint --offline retry, report app/build/reports/lint-results-debug.html. No device tests run for this signing task. Verified NTM-Reader-International-1.0.aab signatures and certificate with keytool and jarsigner. SHA-256 0962c88d01f8e2d45e0b6545263e3fc044f69b697a72a466f1c53968acf18521. Logs .scratch/codex/signing/{build-retry,lint-offline,certificate,jarsigner}.log.
+
+[2026-12-09 15:27] Codex, macOS ARM64 — GitHub publication, IN PROGRESS. GitHub HTTPS login verified with gh auth status. Initialized main and updated .gitignore for local build and signing files. Next: stage and verify initial snapshot, then push and update the source URL. No app build run for this publication checkpoint.

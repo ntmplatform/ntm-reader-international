@@ -1,0 +1,757 @@
+{
+  "version": 1,
+  "verified": "2026-12-08",
+  "catalogs": [
+    {
+      "id": "gutenberg",
+      "name": "Project Gutenberg",
+      "languages": [
+        "en",
+        "zh",
+        "es",
+        "ar",
+        "fr",
+        "pt",
+        "bg",
+        "el",
+        "da",
+        "et",
+        "ga",
+        "it",
+        "lt",
+        "de",
+        "nl",
+        "pl",
+        "ro",
+        "sl",
+        "hu",
+        "fi",
+        "cs",
+        "sv",
+        "is",
+        "ca",
+        "nb",
+        "ru",
+        "sr",
+        "la"
+      ],
+      "root": "https://www.gutenberg.org/ebooks.opds/",
+      "type": "opds1",
+      "search": "https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Navigation root (Popular/Latest/Random). Linked OpenSearch description osd-books.xml returns 404; search uses the search.opds query URL directly. Book entries are subsection links to per-book feeds."
+    },
+    {
+      "id": "gutenberg-en",
+      "name": "Project Gutenberg (English)",
+      "languages": [
+        "en"
+      ],
+      "root": "https://www.gutenberg.org/ebooks/search.opds/?query=l.en",
+      "type": "opds1",
+      "search": "https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Language filter l.en; 25 entries on first page, paginated via rel=next (start_index)."
+    },
+    {
+      "id": "gutenberg-zh",
+      "name": "Project Gutenberg (中文)",
+      "languages": [
+        "zh"
+      ],
+      "root": "https://www.gutenberg.org/ebooks/search.opds/?query=l.zh",
+      "type": "opds1",
+      "search": "https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Language filter l.zh; 25 entries on first page, paginated via rel=next (start_index)."
+    },
+    {
+      "id": "gutenberg-es",
+      "name": "Project Gutenberg (Español)",
+      "languages": [
+        "es"
+      ],
+      "root": "https://www.gutenberg.org/ebooks/search.opds/?query=l.es",
+      "type": "opds1",
+      "search": "https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Language filter l.es; 25 entries on first page, paginated via rel=next (start_index)."
+    },
+    {
+      "id": "gutenberg-ar",
+      "name": "Project Gutenberg (العربية)",
+      "languages": [
+        "ar"
+      ],
+      "root": "https://www.gutenberg.org/ebooks/search.opds/?query=l.ar",
+      "type": "opds1",
+      "search": "https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Language filter l.ar; 1 entries on first page, single page."
+    },
+    {
+      "id": "gutenberg-fr",
+      "name": "Project Gutenberg (Français)",
+      "languages": [
+        "fr"
+      ],
+      "root": "https://www.gutenberg.org/ebooks/search.opds/?query=l.fr",
+      "type": "opds1",
+      "search": "https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Language filter l.fr; 25 entries on first page, paginated via rel=next (start_index)."
+    },
+    {
+      "id": "gutenberg-pt",
+      "name": "Project Gutenberg (Português)",
+      "languages": [
+        "pt"
+      ],
+      "root": "https://www.gutenberg.org/ebooks/search.opds/?query=l.pt",
+      "type": "opds1",
+      "search": "https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Language filter l.pt; 25 entries on first page, paginated via rel=next (start_index)."
+    },
+    {
+      "id": "gutenberg-bg",
+      "name": "Project Gutenberg (Български)",
+      "languages": [
+        "bg"
+      ],
+      "root": "https://www.gutenberg.org/ebooks/search.opds/?query=l.bg",
+      "type": "opds1",
+      "search": "https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Language filter l.bg; 6 entries on first page, single page."
+    },
+    {
+      "id": "gutenberg-el",
+      "name": "Project Gutenberg (Ελληνικά)",
+      "languages": [
+        "el"
+      ],
+      "root": "https://www.gutenberg.org/ebooks/search.opds/?query=l.el",
+      "type": "opds1",
+      "search": "https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Language filter l.el; 25 entries on first page, paginated via rel=next (start_index)."
+    },
+    {
+      "id": "gutenberg-da",
+      "name": "Project Gutenberg (Dansk)",
+      "languages": [
+        "da"
+      ],
+      "root": "https://www.gutenberg.org/ebooks/search.opds/?query=l.da",
+      "type": "opds1",
+      "search": "https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Language filter l.da; 25 entries on first page, paginated via rel=next (start_index)."
+    },
+    {
+      "id": "gutenberg-et",
+      "name": "Project Gutenberg (Eesti)",
+      "languages": [
+        "et"
+      ],
+      "root": "https://www.gutenberg.org/ebooks/search.opds/?query=l.et",
+      "type": "opds1",
+      "search": "https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Language filter l.et; 1 entries on first page, single page."
+    },
+    {
+      "id": "gutenberg-ga",
+      "name": "Project Gutenberg (Gaeilge)",
+      "languages": [
+        "ga"
+      ],
+      "root": "https://www.gutenberg.org/ebooks/search.opds/?query=l.ga",
+      "type": "opds1",
+      "search": "https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Language filter l.ga; 10 entries on first page, single page."
+    },
+    {
+      "id": "gutenberg-it",
+      "name": "Project Gutenberg (Italiano)",
+      "languages": [
+        "it"
+      ],
+      "root": "https://www.gutenberg.org/ebooks/search.opds/?query=l.it",
+      "type": "opds1",
+      "search": "https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Language filter l.it; 25 entries on first page, paginated via rel=next (start_index)."
+    },
+    {
+      "id": "gutenberg-lt",
+      "name": "Project Gutenberg (Lietuvių)",
+      "languages": [
+        "lt"
+      ],
+      "root": "https://www.gutenberg.org/ebooks/search.opds/?query=l.lt",
+      "type": "opds1",
+      "search": "https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Language filter l.lt; 1 entries on first page, single page."
+    },
+    {
+      "id": "gutenberg-de",
+      "name": "Project Gutenberg (Deutsch)",
+      "languages": [
+        "de"
+      ],
+      "root": "https://www.gutenberg.org/ebooks/search.opds/?query=l.de",
+      "type": "opds1",
+      "search": "https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Language filter l.de; 25 entries on first page, paginated via rel=next (start_index)."
+    },
+    {
+      "id": "gutenberg-nl",
+      "name": "Project Gutenberg (Nederlands)",
+      "languages": [
+        "nl"
+      ],
+      "root": "https://www.gutenberg.org/ebooks/search.opds/?query=l.nl",
+      "type": "opds1",
+      "search": "https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Language filter l.nl; 25 entries on first page, paginated via rel=next (start_index)."
+    },
+    {
+      "id": "gutenberg-pl",
+      "name": "Project Gutenberg (Polski)",
+      "languages": [
+        "pl"
+      ],
+      "root": "https://www.gutenberg.org/ebooks/search.opds/?query=l.pl",
+      "type": "opds1",
+      "search": "https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Language filter l.pl; 25 entries on first page, paginated via rel=next (start_index)."
+    },
+    {
+      "id": "gutenberg-ro",
+      "name": "Project Gutenberg (Română)",
+      "languages": [
+        "ro"
+      ],
+      "root": "https://www.gutenberg.org/ebooks/search.opds/?query=l.ro",
+      "type": "opds1",
+      "search": "https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Language filter l.ro; 5 entries on first page, single page."
+    },
+    {
+      "id": "gutenberg-sl",
+      "name": "Project Gutenberg (Slovenščina)",
+      "languages": [
+        "sl"
+      ],
+      "root": "https://www.gutenberg.org/ebooks/search.opds/?query=l.sl",
+      "type": "opds1",
+      "search": "https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Language filter l.sl; 5 entries on first page, single page."
+    },
+    {
+      "id": "gutenberg-hu",
+      "name": "Project Gutenberg (Magyar)",
+      "languages": [
+        "hu"
+      ],
+      "root": "https://www.gutenberg.org/ebooks/search.opds/?query=l.hu",
+      "type": "opds1",
+      "search": "https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Language filter l.hu; 25 entries on first page, paginated via rel=next (start_index)."
+    },
+    {
+      "id": "gutenberg-fi",
+      "name": "Project Gutenberg (Suomi)",
+      "languages": [
+        "fi"
+      ],
+      "root": "https://www.gutenberg.org/ebooks/search.opds/?query=l.fi",
+      "type": "opds1",
+      "search": "https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Language filter l.fi; 25 entries on first page, paginated via rel=next (start_index)."
+    },
+    {
+      "id": "gutenberg-cs",
+      "name": "Project Gutenberg (Čeština)",
+      "languages": [
+        "cs"
+      ],
+      "root": "https://www.gutenberg.org/ebooks/search.opds/?query=l.cs",
+      "type": "opds1",
+      "search": "https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Language filter l.cs; 12 entries on first page, single page."
+    },
+    {
+      "id": "gutenberg-sv",
+      "name": "Project Gutenberg (Svenska)",
+      "languages": [
+        "sv"
+      ],
+      "root": "https://www.gutenberg.org/ebooks/search.opds/?query=l.sv",
+      "type": "opds1",
+      "search": "https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Language filter l.sv; 25 entries on first page, paginated via rel=next (start_index)."
+    },
+    {
+      "id": "gutenberg-is",
+      "name": "Project Gutenberg (Íslenska)",
+      "languages": [
+        "is"
+      ],
+      "root": "https://www.gutenberg.org/ebooks/search.opds/?query=l.is",
+      "type": "opds1",
+      "search": "https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Language filter l.is; 7 entries on first page, single page."
+    },
+    {
+      "id": "gutenberg-ca",
+      "name": "Project Gutenberg (Català)",
+      "languages": [
+        "ca"
+      ],
+      "root": "https://www.gutenberg.org/ebooks/search.opds/?query=l.ca",
+      "type": "opds1",
+      "search": "https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Language filter l.ca; 25 entries on first page, paginated via rel=next (start_index)."
+    },
+    {
+      "id": "gutenberg-nb",
+      "name": "Project Gutenberg (Norsk)",
+      "languages": [
+        "nb"
+      ],
+      "root": "https://www.gutenberg.org/ebooks/search.opds/?query=l.no",
+      "type": "opds1",
+      "search": "https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Language filter l.no; 23 entries on first page, single page. Gutenberg uses code \"no\" for Norwegian."
+    },
+    {
+      "id": "gutenberg-ru",
+      "name": "Project Gutenberg (Русский)",
+      "languages": [
+        "ru"
+      ],
+      "root": "https://www.gutenberg.org/ebooks/search.opds/?query=l.ru",
+      "type": "opds1",
+      "search": "https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Language filter l.ru; 9 entries on first page, single page."
+    },
+    {
+      "id": "gutenberg-sr",
+      "name": "Project Gutenberg (Српски)",
+      "languages": [
+        "sr"
+      ],
+      "root": "https://www.gutenberg.org/ebooks/search.opds/?query=l.sr",
+      "type": "opds1",
+      "search": "https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Language filter l.sr; 4 entries on first page, single page."
+    },
+    {
+      "id": "gutenberg-la",
+      "name": "Project Gutenberg (Latina)",
+      "languages": [
+        "la"
+      ],
+      "root": "https://www.gutenberg.org/ebooks/search.opds/?query=l.la",
+      "type": "opds1",
+      "search": "https://www.gutenberg.org/ebooks/search.opds/?query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Language filter l.la; 25 entries on first page, paginated via rel=next (start_index)."
+    },
+    {
+      "id": "gutenberg-opds2",
+      "name": "Project Gutenberg (OPDS 2 test)",
+      "languages": [
+        "en",
+        "zh",
+        "es",
+        "ar",
+        "fr",
+        "pt",
+        "bg",
+        "el",
+        "da",
+        "et",
+        "ga",
+        "it",
+        "lt",
+        "de",
+        "nl",
+        "pl",
+        "ro",
+        "sl",
+        "hu",
+        "fi",
+        "cs",
+        "sv",
+        "is",
+        "ca",
+        "nb",
+        "ru",
+        "sr",
+        "la"
+      ],
+      "root": "https://opds-test.pglaf.org/opds/",
+      "type": "opds2",
+      "search": "https://opds-test.pglaf.org/opds/search{?query,title,author}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": false,
+      "notes": "Experimental OPDS 2 (JSON) test server. Root has only groups (1 navigation group + 14 publication groups); lists paginate with next/last links. Search is an RFC 6570 URI template."
+    },
+    {
+      "id": "chitanka",
+      "name": "Читанка",
+      "languages": [
+        "bg"
+      ],
+      "root": "https://chitanka.info/catalog.opds",
+      "type": "opds1",
+      "search": "https://chitanka.info/books/search.opds?q={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Served as text/html behind Cloudflare, which appends a <script> after </feed>; parser must ignore trailing content. Search returns HTTP 404 with an empty Atom feed when there are no hits."
+    },
+    {
+      "id": "knihi",
+      "name": "Беларуская Палічка (Knihi.com)",
+      "languages": [
+        "be"
+      ],
+      "root": "https://knihi.com/opds.xml",
+      "type": "opds1",
+      "search": null,
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Navigation root with 19 entries; no search link. Served as text/xml without charset, XML declares UTF-8 (correct)."
+    },
+    {
+      "id": "wolnelektury",
+      "name": "Wolne Lektury",
+      "languages": [
+        "pl"
+      ],
+      "root": "https://wolnelektury.pl/opds/",
+      "type": "opds1",
+      "search": "https://wolnelektury.pl/opds/search/?q={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Navigation root (authors, kinds, genres, epochs). Tag pages list all books on one page without paging (e.g. 449 entries, ~380 KB). Search template simplified from the OpenSearch description (which adds author/translator/title params)."
+    },
+    {
+      "id": "textos",
+      "name": "textos.info",
+      "languages": [
+        "es"
+      ],
+      "root": "https://www.textos.info/catalogo.atom",
+      "type": "opds1",
+      "search": "https://www.textos.info/busqueda.atom&query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "https://textos.info/opds redirects to this root. Search template copied verbatim from the OpenSearch description; it uses \"&\" instead of \"?\" and was not tested."
+    },
+    {
+      "id": "ebooksgratuits",
+      "name": "Ebooks libres et gratuits",
+      "languages": [
+        "fr"
+      ],
+      "root": "https://www.ebooksgratuits.com/opds/feed.php",
+      "type": "opds1",
+      "search": "https://www.ebooksgratuits.com/opds/feed.php?mode=search&query={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Root is an acquisition feed: 100 books per page (~250 KB) with rel=next paging."
+    },
+    {
+      "id": "gallica",
+      "name": "Gallica (BnF)",
+      "languages": [
+        "fr"
+      ],
+      "root": "https://gallica.bnf.fr/opds",
+      "type": "opds1",
+      "search": null,
+      "auth": null,
+      "requiresBrowserCheck": true,
+      "charset": null,
+      "enabled": false,
+      "notes": "HTTP 403 Cloudflare \"Attention Required\" block page instead of a feed."
+    },
+    {
+      "id": "openedition",
+      "name": "OpenEdition",
+      "languages": [
+        "fr",
+        "en",
+        "es",
+        "pt",
+        "it",
+        "de"
+      ],
+      "root": "https://opds.openedition.org/",
+      "type": "opds1",
+      "search": null,
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Navigation root with 2 entries (journals, books); no search link. Mostly academic texts in French."
+    },
+    {
+      "id": "mek",
+      "name": "Magyar Elektronikus Könyvtár",
+      "languages": [
+        "hu"
+      ],
+      "root": "https://bookserver.mek.oszk.hu/",
+      "type": "opds1",
+      "search": null,
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": "UTF-8",
+      "enabled": true,
+      "notes": "All bytes are UTF-8. Root is application/atom+xml with an XML declaration, but sub-pages are served as text/html with no charset and no XML declaration, so always decode as UTF-8. Links in the root use http://bookserver.mek.oszk.hu, which redirects to balassi.oszk.hu (404); rewrite them to https. The OpenSearch template (http://mek.oszk.hu/opds/opensearch/) was not verified."
+    },
+    {
+      "id": "bokselskap",
+      "name": "bokselskap.no",
+      "languages": [
+        "nb"
+      ],
+      "root": "https://www.bokselskap.no/wp-content/themes/bokselskap/tekster/opds/root.xml",
+      "type": "opds1",
+      "search": null,
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Small navigation root (2 entries: info, titles); no search link."
+    },
+    {
+      "id": "vsenauka",
+      "name": "Всенаука",
+      "languages": [
+        "ru"
+      ],
+      "root": "https://vsenauka.ru/opds",
+      "type": "opds1",
+      "search": "https://vsenauka.ru/db-middleware.php?action=list_free_books&format=opds&q={searchTerms}",
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Redirects to db-middleware.php?action=list_free_books&format=opds: one acquisition feed of ~90 free popular-science books (~350 KB), no paging."
+    },
+    {
+      "id": "unglue",
+      "name": "Unglue.it",
+      "languages": [
+        "en"
+      ],
+      "root": "https://unglue.it/api/opds/",
+      "type": "opds1",
+      "search": null,
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": true,
+      "notes": "Navigation root with 18 entries linking to acquisition feeds; no search link. Mostly English open-access books."
+    },
+    {
+      "id": "manybooks",
+      "name": "ManyBooks",
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "de",
+        "it",
+        "pt"
+      ],
+      "root": "https://manybooks.net/opds/index.php",
+      "type": "opds1",
+      "search": null,
+      "auth": null,
+      "requiresBrowserCheck": true,
+      "charset": null,
+      "enabled": false,
+      "notes": "HTTP 403 Cloudflare managed challenge (cf-mitigated: challenge)."
+    },
+    {
+      "id": "feedbooks",
+      "name": "Feedbooks Public Domain",
+      "languages": [
+        "en",
+        "fr",
+        "de",
+        "es",
+        "it"
+      ],
+      "root": "https://catalog.feedbooks.com/catalog/public_domain.atom",
+      "type": "opds1",
+      "search": null,
+      "auth": null,
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": false,
+      "notes": "HTTP 404 HTML page (served via Cloudflare, no challenge): feed appears to be gone."
+    },
+    {
+      "id": "standardebooks",
+      "name": "Standard Ebooks",
+      "languages": [
+        "en"
+      ],
+      "root": "https://standardebooks.org/feeds/opds",
+      "type": "opds1",
+      "search": null,
+      "auth": "basic",
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": false,
+      "notes": "HTTP 401 Basic auth: Patrons Circle email as user name, empty password."
+    },
+    {
+      "id": "bloom",
+      "name": "Bloom Library",
+      "languages": [
+        "en",
+        "es",
+        "fr",
+        "pt",
+        "ar",
+        "hi",
+        "bn",
+        "id",
+        "zh"
+      ],
+      "root": "https://api.bloomlibrary.org/v1/opds?key={apiKey}",
+      "type": "opds1",
+      "search": null,
+      "auth": "apikey",
+      "requiresBrowserCheck": false,
+      "charset": null,
+      "enabled": false,
+      "notes": "Not queried. Requires a Bloom Library API key; URL template and languages unverified."
+    }
+  ]
+}

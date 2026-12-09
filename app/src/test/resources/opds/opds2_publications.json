@@ -1,0 +1,878 @@
+{
+  "metadata": {
+    "title": "Project Gutenberg",
+    "numberOfItems": 78873,
+    "itemsPerPage": 25,
+    "currentPage": 1
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://opds-test.pglaf.org/opds/search?limit=25&sort=release_date&sort_order=desc&page=1",
+      "type": "application/opds+json"
+    },
+    {
+      "rel": "start",
+      "href": "https://opds-test.pglaf.org/opds/",
+      "type": "application/opds+json"
+    },
+    {
+      "rel": "up",
+      "href": "https://opds-test.pglaf.org/opds/",
+      "type": "application/opds+json"
+    },
+    {
+      "rel": "search",
+      "href": "https://opds-test.pglaf.org/opds/search{?query,title,author}",
+      "type": "application/opds+json",
+      "templated": true
+    },
+    {
+      "rel": "next",
+      "href": "https://opds-test.pglaf.org/opds/search?limit=25&sort=release_date&sort_order=desc&page=2",
+      "type": "application/opds+json"
+    },
+    {
+      "rel": "last",
+      "href": "https://opds-test.pglaf.org/opds/search?limit=25&sort=release_date&sort_order=desc&page=3155",
+      "type": "application/opds+json"
+    }
+  ],
+  "publications": [
+    {
+      "metadata": {
+        "@type": "http://schema.org/Book",
+        "identifier": "https://www.gutenberg.org/ebooks/80002",
+        "title": "Qu'est-ce qu'une banque",
+        "language": "fr",
+        "author": {
+          "name": "Lévy, Raphaël-Georges",
+          "sortAs": "Lévy, Raphaël-Georges"
+        }
+      },
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://opds-test.pglaf.org/opds/publications?id=80002",
+          "type": "application/opds-publication+json"
+        },
+        {
+          "rel": "http://opds-spec.org/acquisition/open-access",
+          "href": "https://www.gutenberg.org/cache/epub/80002/pg80002-images-3.epub",
+          "type": "application/epub+zip",
+          "length": 202233,
+          "title": "EPUB3 (E-readers incl. Send-to-Kindle)"
+        }
+      ],
+      "images": [
+        {
+          "href": "https://www.gutenberg.org/cache/epub/80002/pg80002.cover.medium.jpg",
+          "type": "image/jpeg",
+          "width": 200,
+          "height": 300,
+          "rel": "http://opds-spec.org/image"
+        },
+        {
+          "href": "https://www.gutenberg.org/cache/epub/80002/pg80002.cover.small.jpg",
+          "type": "image/jpeg",
+          "width": 66,
+          "height": 99,
+          "rel": "http://opds-spec.org/image/thumbnail"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "@type": "http://schema.org/Book",
+        "identifier": "https://www.gutenberg.org/ebooks/79999",
+        "title": "Louis XIV",
+        "language": "fr",
+        "author": {
+          "name": "Bertrand, Louis",
+          "sortAs": "Bertrand, Louis"
+        }
+      },
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://opds-test.pglaf.org/opds/publications?id=79999",
+          "type": "application/opds-publication+json"
+        },
+        {
+          "rel": "http://opds-spec.org/acquisition/open-access",
+          "href": "https://www.gutenberg.org/cache/epub/79999/pg79999-images-3.epub",
+          "type": "application/epub+zip",
+          "length": 449154,
+          "title": "EPUB3 (E-readers incl. Send-to-Kindle)"
+        }
+      ],
+      "images": [
+        {
+          "href": "https://www.gutenberg.org/cache/epub/79999/pg79999.cover.medium.jpg",
+          "type": "image/jpeg",
+          "width": 200,
+          "height": 300,
+          "rel": "http://opds-spec.org/image"
+        },
+        {
+          "href": "https://www.gutenberg.org/cache/epub/79999/pg79999.cover.small.jpg",
+          "type": "image/jpeg",
+          "width": 66,
+          "height": 99,
+          "rel": "http://opds-spec.org/image/thumbnail"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "@type": "http://schema.org/Book",
+        "identifier": "https://www.gutenberg.org/ebooks/80007",
+        "title": "The of Samuel Johnson, LL.D. in nine volumes, volume 09: Journey to the Hebrides. Tales of the imagination.",
+        "language": "en",
+        "author": {
+          "name": "Johnson, Samuel",
+          "sortAs": "Johnson, Samuel"
+        }
+      },
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://opds-test.pglaf.org/opds/publications?id=80007",
+          "type": "application/opds-publication+json"
+        },
+        {
+          "rel": "http://opds-spec.org/acquisition/open-access",
+          "href": "https://www.gutenberg.org/cache/epub/80007/pg80007-images-3.epub",
+          "type": "application/epub+zip",
+          "length": 851786,
+          "title": "EPUB3 (E-readers incl. Send-to-Kindle)"
+        }
+      ],
+      "images": [
+        {
+          "href": "https://www.gutenberg.org/cache/epub/80007/pg80007.cover.medium.jpg",
+          "type": "image/jpeg",
+          "width": 200,
+          "height": 300,
+          "rel": "http://opds-spec.org/image"
+        },
+        {
+          "href": "https://www.gutenberg.org/cache/epub/80007/pg80007.cover.small.jpg",
+          "type": "image/jpeg",
+          "width": 66,
+          "height": 99,
+          "rel": "http://opds-spec.org/image/thumbnail"
+        }
+      ]
+    }
+  ],
+  "facets": [
+    {
+      "metadata": {
+        "title": "Sort By"
+      },
+      "links": [
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&sort=downloads&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Most Popular"
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Newest",
+          "rel": "self"
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&sort=title&sort_order=asc&page=1",
+          "type": "application/opds+json",
+          "title": "Title (A-Z)"
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&sort=author&sort_order=asc&page=1",
+          "type": "application/opds+json",
+          "title": "Author (A-Z)"
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&sort=random&page=1",
+          "type": "application/opds+json",
+          "title": "Random"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "title": "Top Subjects in Results"
+      },
+      "links": [
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?sort=release_date&sort_order=desc",
+          "type": "application/opds+json",
+          "title": "Any",
+          "rel": "self"
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?sort=release_date&sort_order=desc&subject_id=94",
+          "type": "application/opds+json",
+          "title": "Short stories",
+          "properties": {
+            "numberOfItems": 3315
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?sort=release_date&sort_order=desc&subject_id=36",
+          "type": "application/opds+json",
+          "title": "Science fiction",
+          "properties": {
+            "numberOfItems": 3297
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?sort=release_date&sort_order=desc&subject_id=25",
+          "type": "application/opds+json",
+          "title": "Fiction",
+          "properties": {
+            "numberOfItems": 1943
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?sort=release_date&sort_order=desc&subject_id=2849",
+          "type": "application/opds+json",
+          "title": "Adventure stories",
+          "properties": {
+            "numberOfItems": 1609
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?sort=release_date&sort_order=desc&subject_id=60",
+          "type": "application/opds+json",
+          "title": "Historical fiction",
+          "properties": {
+            "numberOfItems": 1063
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?sort=release_date&sort_order=desc&subject_id=1414",
+          "type": "application/opds+json",
+          "title": "Conduct of life -- Juvenile fiction",
+          "properties": {
+            "numberOfItems": 1054
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?sort=release_date&sort_order=desc&subject_id=3173",
+          "type": "application/opds+json",
+          "title": "Man-woman relationships -- Fiction",
+          "properties": {
+            "numberOfItems": 1052
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?sort=release_date&sort_order=desc&subject_id=1123",
+          "type": "application/opds+json",
+          "title": "Detective and mystery stories",
+          "properties": {
+            "numberOfItems": 1006
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?sort=release_date&sort_order=desc&subject_id=2487",
+          "type": "application/opds+json",
+          "title": "Love stories",
+          "properties": {
+            "numberOfItems": 957
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?sort=release_date&sort_order=desc&subject_id=293",
+          "type": "application/opds+json",
+          "title": "Western stories",
+          "properties": {
+            "numberOfItems": 803
+          }
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "title": "Language"
+      },
+      "links": [
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Any",
+          "rel": "self"
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=en&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "English",
+          "properties": {
+            "numberOfItems": 62486
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=fr&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "French",
+          "properties": {
+            "numberOfItems": 4261
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=fi&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Finnish",
+          "properties": {
+            "numberOfItems": 3698
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=de&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "German",
+          "properties": {
+            "numberOfItems": 2461
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=nl&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Dutch",
+          "properties": {
+            "numberOfItems": 1124
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=it&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Italian",
+          "properties": {
+            "numberOfItems": 1118
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=es&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Spanish",
+          "properties": {
+            "numberOfItems": 919
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=pt&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Portuguese",
+          "properties": {
+            "numberOfItems": 657
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=hu&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Hungarian",
+          "properties": {
+            "numberOfItems": 655
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=zh&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Chinese",
+          "properties": {
+            "numberOfItems": 443
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=sv&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Swedish",
+          "properties": {
+            "numberOfItems": 257
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=el&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Greek",
+          "properties": {
+            "numberOfItems": 221
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=eo&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Esperanto",
+          "properties": {
+            "numberOfItems": 145
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=la&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Latin",
+          "properties": {
+            "numberOfItems": 145
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=ca&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Catalan",
+          "properties": {
+            "numberOfItems": 97
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=da&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Danish",
+          "properties": {
+            "numberOfItems": 85
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=tl&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Tagalog",
+          "properties": {
+            "numberOfItems": 60
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=pl&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Polish",
+          "properties": {
+            "numberOfItems": 31
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=no&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Norwegian",
+          "properties": {
+            "numberOfItems": 23
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=fy&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Frisian",
+          "properties": {
+            "numberOfItems": 22
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=ja&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Japanese",
+          "properties": {
+            "numberOfItems": 21
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=af&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Afrikaans",
+          "properties": {
+            "numberOfItems": 17
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=cy&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Welsh",
+          "properties": {
+            "numberOfItems": 15
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=cs&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Czech",
+          "properties": {
+            "numberOfItems": 12
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=ga&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Irish",
+          "properties": {
+            "numberOfItems": 10
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=is&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Icelandic",
+          "properties": {
+            "numberOfItems": 7
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=fur&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Friulian",
+          "properties": {
+            "numberOfItems": 7
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=enm&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Middle English",
+          "properties": {
+            "numberOfItems": 6
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=he&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Hebrew",
+          "properties": {
+            "numberOfItems": 6
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=bg&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Bulgarian",
+          "properties": {
+            "numberOfItems": 6
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=te&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Telugu",
+          "properties": {
+            "numberOfItems": 6
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=ro&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Romanian",
+          "properties": {
+            "numberOfItems": 5
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=sl&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Slovenian",
+          "properties": {
+            "numberOfItems": 5
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=ru&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Russian",
+          "properties": {
+            "numberOfItems": 5
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=gla&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Gaelic, Scottish",
+          "properties": {
+            "numberOfItems": 4
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=ang&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Old English",
+          "properties": {
+            "numberOfItems": 4
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=sr&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Serbian",
+          "properties": {
+            "numberOfItems": 4
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=nav&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Navajo",
+          "properties": {
+            "numberOfItems": 3
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=myn&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Mayan Languages",
+          "properties": {
+            "numberOfItems": 3
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=nai&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "North American Indian",
+          "properties": {
+            "numberOfItems": 3
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=nah&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Nahuatl",
+          "properties": {
+            "numberOfItems": 3
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=gl&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Galician",
+          "properties": {
+            "numberOfItems": 3
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=ilo&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Iloko",
+          "properties": {
+            "numberOfItems": 3
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=grc&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Greek, Ancient",
+          "properties": {
+            "numberOfItems": 3
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=ceb&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Cebuano",
+          "properties": {
+            "numberOfItems": 3
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=arp&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Arapaho",
+          "properties": {
+            "numberOfItems": 2
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=brx&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Bodo",
+          "properties": {
+            "numberOfItems": 2
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=mi&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Maori",
+          "properties": {
+            "numberOfItems": 2
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=oc&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Occitan",
+          "properties": {
+            "numberOfItems": 2
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=csb&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Kashubian",
+          "properties": {
+            "numberOfItems": 1
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=nap&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Napoletano-Calabrese",
+          "properties": {
+            "numberOfItems": 1
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=ab&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Abkhazian",
+          "properties": {
+            "numberOfItems": 1
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=et&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Estonian",
+          "properties": {
+            "numberOfItems": 1
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=sa&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Sanskrit",
+          "properties": {
+            "numberOfItems": 1
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=br&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Breton",
+          "properties": {
+            "numberOfItems": 1
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=kld&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Gamilaraay",
+          "properties": {
+            "numberOfItems": 1
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=ko&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Korean",
+          "properties": {
+            "numberOfItems": 1
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=sco&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Scots",
+          "properties": {
+            "numberOfItems": 1
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=bo&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Tibetan",
+          "properties": {
+            "numberOfItems": 1
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=yi&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Yiddish",
+          "properties": {
+            "numberOfItems": 1
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=bgs&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Tagabawa",
+          "properties": {
+            "numberOfItems": 1
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=ar&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Arabic",
+          "properties": {
+            "numberOfItems": 1
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=hai&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Haida",
+          "properties": {
+            "numberOfItems": 1
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=rmq&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Caló",
+          "properties": {
+            "numberOfItems": 1
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=ia&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Interlingua",
+          "properties": {
+            "numberOfItems": 1
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=iu&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Inuktitut",
+          "properties": {
+            "numberOfItems": 1
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=kha&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Khasi",
+          "properties": {
+            "numberOfItems": 1
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=oji&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Ojibwa",
+          "properties": {
+            "numberOfItems": 1
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=fa&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Farsi",
+          "properties": {
+            "numberOfItems": 1
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=ale&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Aleut",
+          "properties": {
+            "numberOfItems": 1
+          }
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/search?limit=25&lang=lt&sort=release_date&sort_order=desc&page=1",
+          "type": "application/opds+json",
+          "title": "Lithuanian",
+          "properties": {
+            "numberOfItems": 1
+          }
+        }
+      ]
+    }
+  ]
+}

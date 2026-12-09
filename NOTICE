@@ -1,0 +1,36 @@
+NTM Reader International
+Copyright (C) 2026 NTM PLATFORM
+
+This program is free software: you can redistribute it and/or modify it under the terms of the
+GNU Affero General Public License as published by the Free Software Foundation, version 3.
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without
+even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See LICENSE.
+
+Complete corresponding source: https://github.com/OWNER/ntm-reader-international
+(owner: replace with the real repository URL here, in ReaderSettings.kt SOURCE_URL and in the store listing)
+
+This product includes third-party software and models. Their licenses and notices are kept unchanged:
+
+- Glas BG (monydochev/bgmtts) — MIT License, Copyright (c) 2026 Mony Dochev
+- ONNX Runtime — MIT License, Copyright (c) Microsoft Corporation
+- sherpa-onnx — Apache License 2.0, Copyright the k2-fsa/sherpa-onnx authors
+- espeak-ng 1.52.0 — GPL-3.0-or-later, Copyright the espeak-ng authors;
+  source and build script in native/espeak (see native/espeak/COPYING)
+- MuPDF — AGPL-3.0-or-later, Copyright (C) Artifex Software, Inc.
+- DjVuLibre 3.5.30.1 — GPL-2.0-or-later, Copyright the DjVuLibre authors (see
+  native/djvu/COPYRIGHT); source and build script in native/djvu
+- libmobi 0.12 — LGPL-3.0-or-later, Copyright Bartek Fabiszewski; source and build script in native/mobi
+- Tesseract4Android, tessdata_fast — Apache License 2.0
+- PDFBox-Android, Apache Commons Compress, OkHttp, Kotlin, kotlinx, AndroidX, Coil, Google Tink — Apache License 2.0
+- jsoup — MIT License
+- juniversalchardet — MPL 1.1 / GPL 2.0 / LGPL 2.1 (used under MPL 1.1)
+- junrar — UnRAR license (extraction only)
+- kXML 2 (JVM tests only) — BSD-3-Clause
+- Literata font — SIL Open Font License 1.1 (app/src/main/assets/licenses/Literata-OFL.txt)
+- Kokoro-82M (hexgrad) — Apache License 2.0
+- Coqui CV VITS models (NeonGecko) — BSD-3-Clause; trained on Mozilla Common Voice (CC0)
+- Piper voices (rhasspy/piper-voices) — per-voice licenses (CC0, public domain, CC-BY-4.0, CC-BY-SA-4.0, MIT);
+  attribution for each voice is shown in the app and in LICENSES.md
+
+Voice models are downloaded on demand from their original publishers; the attribution required by
+CC-BY / CC-BY-SA voices is shown in the voice list, the Open-source licenses screen and LICENSES.md.

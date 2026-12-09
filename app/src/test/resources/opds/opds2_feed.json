@@ -1,0 +1,327 @@
+{
+  "metadata": {
+    "title": "Project Gutenberg"
+  },
+  "links": [
+    {
+      "rel": "self",
+      "href": "https://opds-test.pglaf.org/opds/",
+      "type": "application/opds+json"
+    },
+    {
+      "rel": "start",
+      "href": "https://opds-test.pglaf.org/opds/",
+      "type": "application/opds+json"
+    },
+    {
+      "rel": "search",
+      "href": "https://opds-test.pglaf.org/opds/search{?query,title,author}",
+      "type": "application/opds+json",
+      "templated": true
+    }
+  ],
+  "groups": [
+    {
+      "metadata": {
+        "title": "Navigation",
+        "numberOfItems": 2
+      },
+      "navigation": [
+        {
+          "href": "https://opds-test.pglaf.org/opds/bookshelves",
+          "title": "Browse Reading Lists",
+          "type": "application/opds+json",
+          "rel": "subsection"
+        },
+        {
+          "href": "https://opds-test.pglaf.org/opds/loccs",
+          "title": "Browse Library Classifications",
+          "type": "application/opds+json",
+          "rel": "subsection"
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "title": "Recently Added",
+        "numberOfItems": 78873
+      },
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://opds-test.pglaf.org/opds/search?sort=release_date&sort_order=desc",
+          "type": "application/opds+json"
+        }
+      ],
+      "publications": [
+        {
+          "metadata": {
+            "@type": "http://schema.org/Book",
+            "identifier": "https://www.gutenberg.org/ebooks/80002",
+            "title": "Qu'est-ce qu'une banque",
+            "language": "fr",
+            "author": {
+              "name": "Lévy, Raphaël-Georges",
+              "sortAs": "Lévy, Raphaël-Georges"
+            }
+          },
+          "links": [
+            {
+              "rel": "self",
+              "href": "https://opds-test.pglaf.org/opds/publications?id=80002",
+              "type": "application/opds-publication+json"
+            },
+            {
+              "rel": "http://opds-spec.org/acquisition/open-access",
+              "href": "https://www.gutenberg.org/cache/epub/80002/pg80002-images-3.epub",
+              "type": "application/epub+zip",
+              "length": 202233,
+              "title": "EPUB3 (E-readers incl. Send-to-Kindle)"
+            }
+          ],
+          "images": [
+            {
+              "href": "https://www.gutenberg.org/cache/epub/80002/pg80002.cover.medium.jpg",
+              "type": "image/jpeg",
+              "width": 200,
+              "height": 300,
+              "rel": "http://opds-spec.org/image"
+            },
+            {
+              "href": "https://www.gutenberg.org/cache/epub/80002/pg80002.cover.small.jpg",
+              "type": "image/jpeg",
+              "width": 66,
+              "height": 99,
+              "rel": "http://opds-spec.org/image/thumbnail"
+            }
+          ]
+        },
+        {
+          "metadata": {
+            "@type": "http://schema.org/Book",
+            "identifier": "https://www.gutenberg.org/ebooks/79999",
+            "title": "Louis XIV",
+            "language": "fr",
+            "author": {
+              "name": "Bertrand, Louis",
+              "sortAs": "Bertrand, Louis"
+            }
+          },
+          "links": [
+            {
+              "rel": "self",
+              "href": "https://opds-test.pglaf.org/opds/publications?id=79999",
+              "type": "application/opds-publication+json"
+            },
+            {
+              "rel": "http://opds-spec.org/acquisition/open-access",
+              "href": "https://www.gutenberg.org/cache/epub/79999/pg79999-images-3.epub",
+              "type": "application/epub+zip",
+              "length": 449154,
+              "title": "EPUB3 (E-readers incl. Send-to-Kindle)"
+            }
+          ],
+          "images": [
+            {
+              "href": "https://www.gutenberg.org/cache/epub/79999/pg79999.cover.medium.jpg",
+              "type": "image/jpeg",
+              "width": 200,
+              "height": 300,
+              "rel": "http://opds-spec.org/image"
+            },
+            {
+              "href": "https://www.gutenberg.org/cache/epub/79999/pg79999.cover.small.jpg",
+              "type": "image/jpeg",
+              "width": 66,
+              "height": 99,
+              "rel": "http://opds-spec.org/image/thumbnail"
+            }
+          ]
+        },
+        {
+          "metadata": {
+            "@type": "http://schema.org/Book",
+            "identifier": "https://www.gutenberg.org/ebooks/80007",
+            "title": "The of Samuel Johnson, LL.D. in nine volumes, volume 09: Journey to the Hebrides. Tales of the imagination.",
+            "language": "en",
+            "author": {
+              "name": "Johnson, Samuel",
+              "sortAs": "Johnson, Samuel"
+            }
+          },
+          "links": [
+            {
+              "rel": "self",
+              "href": "https://opds-test.pglaf.org/opds/publications?id=80007",
+              "type": "application/opds-publication+json"
+            },
+            {
+              "rel": "http://opds-spec.org/acquisition/open-access",
+              "href": "https://www.gutenberg.org/cache/epub/80007/pg80007-images-3.epub",
+              "type": "application/epub+zip",
+              "length": 851786,
+              "title": "EPUB3 (E-readers incl. Send-to-Kindle)"
+            }
+          ],
+          "images": [
+            {
+              "href": "https://www.gutenberg.org/cache/epub/80007/pg80007.cover.medium.jpg",
+              "type": "image/jpeg",
+              "width": 200,
+              "height": 300,
+              "rel": "http://opds-spec.org/image"
+            },
+            {
+              "href": "https://www.gutenberg.org/cache/epub/80007/pg80007.cover.small.jpg",
+              "type": "image/jpeg",
+              "width": 66,
+              "height": 99,
+              "rel": "http://opds-spec.org/image/thumbnail"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "metadata": {
+        "title": "Most Popular",
+        "numberOfItems": 78873
+      },
+      "links": [
+        {
+          "rel": "self",
+          "href": "https://opds-test.pglaf.org/opds/search?sort=downloads&sort_order=desc",
+          "type": "application/opds+json"
+        }
+      ],
+      "publications": [
+        {
+          "metadata": {
+            "@type": "http://schema.org/Book",
+            "identifier": "https://www.gutenberg.org/ebooks/1342",
+            "title": "Pride and Prejudice",
+            "language": "en",
+            "author": {
+              "name": "Austen, Jane",
+              "sortAs": "Austen, Jane"
+            }
+          },
+          "links": [
+            {
+              "rel": "self",
+              "href": "https://opds-test.pglaf.org/opds/publications?id=1342",
+              "type": "application/opds-publication+json"
+            },
+            {
+              "rel": "http://opds-spec.org/acquisition/open-access",
+              "href": "https://www.gutenberg.org/cache/epub/1342/pg1342-images-3.epub",
+              "type": "application/epub+zip",
+              "length": 24864457,
+              "title": "EPUB3 (E-readers incl. Send-to-Kindle)"
+            }
+          ],
+          "images": [
+            {
+              "href": "https://www.gutenberg.org/cache/epub/1342/pg1342.cover.medium.jpg",
+              "type": "image/jpeg",
+              "width": 200,
+              "height": 300,
+              "rel": "http://opds-spec.org/image"
+            },
+            {
+              "href": "https://www.gutenberg.org/cache/epub/1342/pg1342.cover.small.jpg",
+              "type": "image/jpeg",
+              "width": 66,
+              "height": 99,
+              "rel": "http://opds-spec.org/image/thumbnail"
+            }
+          ]
+        },
+        {
+          "metadata": {
+            "@type": "http://schema.org/Book",
+            "identifier": "https://www.gutenberg.org/ebooks/84",
+            "title": "Frankenstein: or, The modern Prometheus",
+            "language": "en",
+            "author": {
+              "name": "Shelley, Mary Wollstonecraft",
+              "sortAs": "Shelley, Mary Wollstonecraft"
+            }
+          },
+          "links": [
+            {
+              "rel": "self",
+              "href": "https://opds-test.pglaf.org/opds/publications?id=84",
+              "type": "application/opds-publication+json"
+            },
+            {
+              "rel": "http://opds-spec.org/acquisition/open-access",
+              "href": "https://www.gutenberg.org/cache/epub/84/pg84-images-3.epub",
+              "type": "application/epub+zip",
+              "length": 440131,
+              "title": "EPUB3 (E-readers incl. Send-to-Kindle)"
+            }
+          ],
+          "images": [
+            {
+              "href": "https://www.gutenberg.org/cache/epub/84/pg84.cover.medium.jpg",
+              "type": "image/jpeg",
+              "width": 200,
+              "height": 300,
+              "rel": "http://opds-spec.org/image"
+            },
+            {
+              "href": "https://www.gutenberg.org/cache/epub/84/pg84.cover.small.jpg",
+              "type": "image/jpeg",
+              "width": 66,
+              "height": 99,
+              "rel": "http://opds-spec.org/image/thumbnail"
+            }
+          ]
+        },
+        {
+          "metadata": {
+            "@type": "http://schema.org/Book",
+            "identifier": "https://www.gutenberg.org/ebooks/2701",
+            "title": "Moby Dick: Or, The Whale",
+            "language": "en",
+            "author": {
+              "name": "Melville, Herman",
+              "sortAs": "Melville, Herman"
+            }
+          },
+          "links": [
+            {
+              "rel": "self",
+              "href": "https://opds-test.pglaf.org/opds/publications?id=2701",
+              "type": "application/opds-publication+json"
+            },
+            {
+              "rel": "http://opds-spec.org/acquisition/open-access",
+              "href": "https://www.gutenberg.org/cache/epub/2701/pg2701-images-3.epub",
+              "type": "application/epub+zip",
+              "length": 699614,
+              "title": "EPUB3 (E-readers incl. Send-to-Kindle)"
+            }
+          ],
+          "images": [
+            {
+              "href": "https://www.gutenberg.org/cache/epub/2701/pg2701.cover.medium.jpg",
+              "type": "image/jpeg",
+              "width": 200,
+              "height": 300,
+              "rel": "http://opds-spec.org/image"
+            },
+            {
+              "href": "https://www.gutenberg.org/cache/epub/2701/pg2701.cover.small.jpg",
+              "type": "image/jpeg",
+              "width": 66,
+              "height": 99,
+              "rel": "http://opds-spec.org/image/thumbnail"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
