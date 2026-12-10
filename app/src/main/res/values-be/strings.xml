@@ -404,4 +404,7 @@
     <string name="developer_website">Сайт распрацоўшчыка</string>
     <string name="bulgarian_reader_link">Шукаеце бясплатную балгарскую чыталку? → NTM Reader</string>
     <string name="welcome_developer_credit">Ад NTM PLATFORM</string>
+    <string name="chitanka_retry_download">Паўтарыць спампоўку</string>
+    <string name="chitanka_open_book_in_browser">Адкрыць кнігу ў браўзеры</string>
+    <string name="catalog_saved_page">Паказаны захаваны каталог.</string>
 </resources>

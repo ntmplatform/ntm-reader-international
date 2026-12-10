@@ -402,4 +402,7 @@
     <string name="developer_website">Site-ul dezvoltatorului</string>
     <string name="bulgarian_reader_link">Cauți aplicația gratuită de lectură în bulgară? → NTM Reader</string>
     <string name="welcome_developer_credit">De la NTM PLATFORM</string>
+    <string name="chitanka_retry_download">Reîncearcă descărcarea</string>
+    <string name="chitanka_open_book_in_browser">Deschide cartea în browser</string>
+    <string name="catalog_saved_page">Se afișează catalogul salvat.</string>
 </resources>

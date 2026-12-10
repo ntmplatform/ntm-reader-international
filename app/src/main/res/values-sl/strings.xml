@@ -404,4 +404,7 @@
     <string name="developer_website">Spletno mesto razvijalca</string>
     <string name="bulgarian_reader_link">Iščete brezplačni bralnik v bolgarščini? → NTM Reader</string>
     <string name="welcome_developer_credit">Razvil NTM PLATFORM</string>
+    <string name="chitanka_retry_download">Poskusi znova prenesti</string>
+    <string name="chitanka_open_book_in_browser">Odpri knjigo v brskalniku</string>
+    <string name="catalog_saved_page">Prikazan je shranjeni katalog.</string>
 </resources>

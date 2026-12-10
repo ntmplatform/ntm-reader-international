@@ -406,4 +406,7 @@
     <string name="developer_website">Suíomh gréasáin an fhorbróra</string>
     <string name="bulgarian_reader_link">An bhfuil an léitheoir Bulgáirise saor in aisce á lorg agat? → NTM Reader</string>
     <string name="welcome_developer_credit">Le NTM PLATFORM</string>
+    <string name="chitanka_retry_download">Bain triail eile as an íoslódáil</string>
+    <string name="chitanka_open_book_in_browser">Oscail an leabhar sa bhrabhsálaí</string>
+    <string name="catalog_saved_page">Tá an chatalóg shábháilte á taispeáint.</string>
 </resources>

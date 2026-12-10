@@ -400,4 +400,7 @@
     <string name="developer_website">Situs interretialis auctoris</string>
     <string name="bulgarian_reader_link">Lectorem Bulgaricum gratuitum quaeris? → NTM Reader</string>
     <string name="welcome_developer_credit">A NTM PLATFORM</string>
+    <string name="chitanka_retry_download">Iterum conare detrahere</string>
+    <string name="chitanka_open_book_in_browser">Librum in navigatro aperi</string>
+    <string name="catalog_saved_page">Catalogus servatus ostenditur.</string>
 </resources>

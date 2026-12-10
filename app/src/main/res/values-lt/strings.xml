@@ -404,4 +404,7 @@
     <string name="developer_website">Kūrėjo svetainė</string>
     <string name="bulgarian_reader_link">Ieškote nemokamos skaityklės bulgarų kalba? → NTM Reader</string>
     <string name="welcome_developer_credit">Sukūrė NTM PLATFORM</string>
+    <string name="chitanka_retry_download">Bandyti atsisiųsti dar kartą</string>
+    <string name="chitanka_open_book_in_browser">Atidaryti knygą naršyklėje</string>
+    <string name="catalog_saved_page">Rodomas išsaugotas katalogas.</string>
 </resources>

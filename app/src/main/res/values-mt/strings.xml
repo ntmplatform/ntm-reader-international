@@ -406,4 +406,7 @@
     <string name="developer_website">Is-sit tal-iżviluppatur</string>
     <string name="bulgarian_reader_link">Qed tfittex il-qarrej bla ħlas bil-Bulgaru? → NTM Reader</string>
     <string name="welcome_developer_credit">Minn NTM PLATFORM</string>
+    <string name="chitanka_retry_download">Erġa’ pprova niżżel</string>
+    <string name="chitanka_open_book_in_browser">Iftaħ il-ktieb fil-brawżer</string>
+    <string name="catalog_saved_page">Qed jintwera l-katalgu ssejvjat.</string>
 </resources>

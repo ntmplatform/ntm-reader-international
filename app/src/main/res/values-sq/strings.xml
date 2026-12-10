@@ -400,4 +400,7 @@
     <string name="developer_website">Faqja e zhvilluesit</string>
     <string name="bulgarian_reader_link">Po kërkoni lexuesin falas në bullgarisht? → NTM Reader</string>
     <string name="welcome_developer_credit">Nga NTM PLATFORM</string>
+    <string name="chitanka_retry_download">Provo ta shkarkosh sërish</string>
+    <string name="chitanka_open_book_in_browser">Hap librin në shfletues</string>
+    <string name="catalog_saved_page">Po shfaqet katalogu i ruajtur.</string>
 </resources>

@@ -398,4 +398,7 @@
     <string name="developer_website">开发者网站</string>
     <string name="bulgarian_reader_link">在找免费的保加利亚语阅读器吗？ → NTM Reader</string>
     <string name="welcome_developer_credit">由 NTM PLATFORM 开发</string>
+    <string name="chitanka_retry_download">重试下载</string>
+    <string name="chitanka_open_book_in_browser">在浏览器中打开这本书</string>
+    <string name="catalog_saved_page">正在显示已保存的目录。</string>
 </resources>

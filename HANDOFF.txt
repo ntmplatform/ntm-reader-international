@@ -228,3 +228,10 @@ NTM Reader International 1.0 — състояние и указания (обн�
 31e78ebaca753e31b91ce2e5792c850b258256215c06d8087372adc62c5f661c  NTM-Reader-International-1.0-release.apk
 d16692749e67977246c4c47b67772966e0a0364befbf49892e4acdb51859e941  NTM-Reader-International-1.0.aab
 Logs: .scratch/codex/signing/website-*.log. No device was connected; UI taps were not exercised. Website upload was outside this task.
+
+Постоянно правило за всеки бъдещ Codex run. След всяка промяна по NTM Reader или NTM Reader International обнови работния дневник на засегнатия проект (CLAUDE_HANDOFF.txt за KRASIMIRA и HANDOFF.txt за International), изгради и провери подписаните release APK и AAB, обнови инсталационните копия и инсталирай актуалния APK на Android емулатора. Запиши резултатите в дневника и изпълни git add -A, commit и push в съответното репо.
+
+[2026-12-10 11:08] Codex, macOS ARM64 — International Chitanka flow TESTED. Catalog and downloads use separate recovery, retain cached Chitanka pages, respect Retry-After, deduplicate active downloads, and offer one retry followed by the exact book/work page. Three labels are localized in every interface language. The first snapshot missed uk and ur; after copying all locale files, lint, testDebugUnitTest (45/45), assembleDebug, assembleRelease and bundleRelease passed offline. Release APK/AAB verified as CN=NTM PLATFORM; the legacy APK was refreshed with the same Android Debug certificate. All three top-level copies and Gradle outputs were refreshed. Installed signed release on emulator-5554. Live Chitanka verification requested twice; confirmed browser-only fallback on the second prompt and Chrome opened the exact work URL. Restored the original English app locale. Logs .scratch/codex/signing/chitanka-*.log. SHA-256:
+6fb3c59f05823052573275e912c5b1e3473c0f95b47988f13009afadcfc657d8  NTM-Reader-International-1.0.apk
+1c266a8ba96bb3e1e0c4b3fb19171e58d28b27ee253d4311dd938877fda4e69f  NTM-Reader-International-1.0-release.apk
+4e034b030713de0128b64c9a576f2476cf6a42799a58fc722c60e28215548aae  NTM-Reader-International-1.0.aab

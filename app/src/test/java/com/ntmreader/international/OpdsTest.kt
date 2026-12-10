@@ -48,8 +48,10 @@ class OpdsTest {
         MockWebServer().use { server ->
             server.enqueue(MockResponse().setHeader("Content-Type", "application/atom+xml").setBody(body("root.xml")))
             server.enqueue(MockResponse().setResponseCode(429).setHeader("Retry-After", "73"))
+            server.enqueue(MockResponse().setResponseCode(302).setHeader("Location", "/verify.opds"))
             server.enqueue(MockResponse().setResponseCode(503).setHeader("Content-Type", "text/html").setHeader("cf-mitigated", "challenge"))
-            val client = OpdsClient(folder.newFolder())
+            var now = 1_000L
+            val client = OpdsClient(folder.newFolder(), now = { now })
             val root = server.url("/catalog.opds").toString()
             assertEquals("Читанка", client.feed(root).title)
             assertEquals(Opds.AGENT, server.takeRequest().getHeader("User-Agent"))
@@ -60,8 +62,16 @@ class OpdsTest {
             assertEquals(60L, Opds.retryAfter(null, 0))
             assertEquals(120L, Opds.retryAfter(null, 1))
             assertEquals(900L, Opds.retryAfter(null, 10))
+            val blocked = runCatching { client.feed(root) }.exceptionOrNull() as OpdsFailure
+            assertEquals(OpdsFailure.Kind.RATE_LIMIT, blocked.kind)
+            assertEquals(2, server.requestCount)
+            assertEquals("Читанка", client.feed(root, cached = true).title)
+            assertEquals(2, server.requestCount)
+            assertEquals(1200L, Opds.retryAfter("1200", 0))
+            now += 73_000L
             val challenge = runCatching { client.feed(server.url("/challenge.opds").toString()) }.exceptionOrNull() as OpdsFailure
             assertEquals(OpdsFailure.Kind.CHALLENGE, challenge.kind)
+            assertEquals(server.url("/verify.opds").toString(), challenge.url)
         }
     }
 
@@ -99,6 +109,16 @@ class OpdsTest {
         assertEquals("Моят каталог", all[2].name)
         assertEquals("b.example", all[3].name)
         assertTrue(all[2].custom)
+    }
+
+    @Test
+    fun browserFallbackOpensTheBookPageInsteadOfTheDownload() {
+        val entry = Opds.Entry("urn:x-chitanka:book:42", "Книга", emptyList(), "", "", emptyList())
+        assertEquals("https://chitanka.info/book/42", Opds.bookPage(entry, "https://m3.chitanka.info/book/42.fb2.zip"))
+        assertEquals("https://chitanka.info/text/52881", Opds.bookPage(entry, "https://chitanka.info/text/52881.epub"))
+        assertNull(Opds.bookPage(entry, "https://notchitanka.info/book/42.epub"))
+        val alternate = Opds.Link("https://example.org/books/some-book", "alternate", "text/html")
+        assertEquals(alternate.url, Opds.bookPage(entry.copy(links = listOf(alternate)), "https://example.org/downloads/some-book.epub"))
     }
 
     @Test

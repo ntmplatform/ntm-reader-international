@@ -400,4 +400,7 @@
     <string name="developer_website">Utviklerens nettsted</string>
     <string name="bulgarian_reader_link">Ser du etter den gratis bulgarske leseappen? → NTM Reader</string>
     <string name="welcome_developer_credit">Av NTM PLATFORM</string>
+    <string name="chitanka_retry_download">Prøv å laste ned på nytt</string>
+    <string name="chitanka_open_book_in_browser">Åpne boken i nettleseren</string>
+    <string name="catalog_saved_page">Den lagrede katalogen vises.</string>
 </resources>

@@ -25,6 +25,8 @@ internal data class CatalogPage(
     val charset: String? = null,
 )
 
+internal data class CatalogDownloadPrompt(val title: String, val browserUrl: String, val canRetry: Boolean)
+
 internal class ReaderViewModel(application: Application) : AndroidViewModel(application) {
     val app = application as KrasimiraApp
     private val work = WorkManager.getInstance(app)
@@ -42,7 +44,8 @@ internal class ReaderViewModel(application: Application) : AndroidViewModel(appl
     private var catalogJob: Job? = null
     private var searching: Job? = null
     private var catalogRetry: (() -> Unit)? = null
-    private var catalogRequest: CatalogQueue.Source? = null
+    val downloadPrompt = MutableStateFlow<CatalogDownloadPrompt?>(null)
+    private var downloadRetry: (() -> Unit)? = null
     private var downloadJob: Job? = null
     private var preview: android.media.MediaPlayer? = null
     val offlineProgress = MutableStateFlow("")
@@ -347,7 +350,9 @@ internal class ReaderViewModel(application: Application) : AndroidViewModel(appl
         val info = CatalogLibrary.find(app, all, id) ?: CatalogLibrary.selected(app, all)
         app.settings.set("catalogSelected", info.id)
         val key = if (info.auth == "apikey") withContext(Dispatchers.IO) { app.secrets.get("catalogAuth:${info.id}") } else ""
-        catalog.value = CatalogPage(catalogId = info.id, charset = info.charset, search = info.search?.takeIf { "{searchTerms}" in it }.orEmpty())
+        if (catalog.value.catalogId != info.id || info.id != "chitanka") {
+            catalog.value = CatalogPage(catalogId = info.id, charset = info.charset, search = info.search?.takeIf { "{searchTerms}" in it }.orEmpty())
+        }
         navigate(info.root.replace("{apiKey}", key), emptyList())
     }
 
@@ -361,13 +366,16 @@ internal class ReaderViewModel(application: Application) : AndroidViewModel(appl
         catalogRetry = { navigate(url, trail) }
         catalogJob = operation {
             val old = catalog.value
+            val chitanka = Opds.isChitanka(url)
             catalog.value = old.copy(loading = true, issue = "", challenge = "", hints = emptyList())
             try {
                 val (feed, offline) = withContext(Dispatchers.IO) {
                     try { app.opds.feed(url, charset = old.charset) to false }
                     catch (e: OpdsFailure) {
-                        if (e.kind != OpdsFailure.Kind.OFFLINE) throw e
-                        app.opds.feed(url, true, old.charset) to true
+                        if (!chitanka && e.kind != OpdsFailure.Kind.OFFLINE) throw e
+                        try { app.opds.feed(url, true, old.charset) to true }
+                        catch (cancelled: CancellationException) { throw cancelled }
+                        catch (_: Exception) { throw e }
                     }
                 }
                 val templates = withContext(Dispatchers.IO) {
@@ -378,14 +386,16 @@ internal class ReaderViewModel(application: Application) : AndroidViewModel(appl
                         response.body?.byteStream()?.use { Opds.searchTemplates(it, response.request.url.toString()) }
                     } }.getOrNull() ?: (null to null)
                 }
-                catalog.value = CatalogPage(feed, trail + (url to feed.title), issue = if (offline) app.text(R.string.offline_cached_page) else "",
+                catalog.value = CatalogPage(feed, trail + (url to feed.title), issue = if (offline) app.text(if (chitanka) R.string.catalog_saved_page else R.string.offline_cached_page) else "",
                     search = templates.first ?: old.search, suggestions = templates.second ?: feed.suggestion ?: old.suggestions,
                     catalogId = old.catalogId, charset = old.charset)
             } catch (failure: OpdsFailure) {
-                catalog.value = old.copy(loading = false, issue = app.describe(failure, R.string.catalog_unreadable),
-                    challenge = if (failure.kind == OpdsFailure.Kind.CHALLENGE) failure.url else "")
+                catalog.value = old.copy(loading = false, issue = if (chitanka) chitankaUnavailable(old) else app.describe(failure, R.string.catalog_unreadable),
+                    challenge = if (!chitanka && failure.kind == OpdsFailure.Kind.CHALLENGE) failure.url else "")
             } catch (failure: CancellationException) { throw failure }
-            catch (_: Exception) { catalog.value = old.copy(loading = false, issue = app.text(R.string.catalog_unreadable)) }
+            catch (_: Exception) {
+                catalog.value = old.copy(loading = false, issue = if (chitanka) chitankaUnavailable(old) else app.text(R.string.catalog_unreadable))
+            }
         }
     }
 
@@ -401,12 +411,19 @@ internal class ReaderViewModel(application: Application) : AndroidViewModel(appl
                     entries = (page.feed.entries + feed.entries).distinctBy { it.id }), loading = false, issue = "")
             } catch (failure: CancellationException) { throw failure }
             catch (failure: Exception) {
-                catalog.value = page.copy(loading = false, issue = app.describe(failure, R.string.catalog_unreadable),
-                    challenge = (failure as? OpdsFailure)?.takeIf { it.kind == OpdsFailure.Kind.CHALLENGE }?.url.orEmpty())
+                val chitanka = Opds.isChitanka(link)
+                catalog.value = page.copy(loading = false,
+                    issue = if (chitanka) chitankaUnavailable(page) else app.describe(failure, R.string.catalog_unreadable),
+                    challenge = if (chitanka) "" else (failure as? OpdsFailure)
+                        ?.takeIf { it.kind == OpdsFailure.Kind.CHALLENGE }?.url.orEmpty())
                 catalogRetry = ::next
             }
         }
     }
+
+    private fun chitankaUnavailable(page: CatalogPage) = app.text(
+        if (page.feed == null) R.string.catalog_offline else R.string.catalog_saved_page
+    )
 
     fun backCatalog() {
         val trail = catalog.value.trail.dropLast(1)
@@ -445,12 +462,12 @@ internal class ReaderViewModel(application: Application) : AndroidViewModel(appl
         val link = Opds.preferred(entry, prefs.value["format"].orEmpty()) ?: fail(R.string.no_supported_format)
         val source = CatalogQueue.Source(link.url, entry.id, entry.title, entry.authors.joinToString { it.name }, entry.cover.orEmpty(),
             entry.language.ifBlank { CatalogLibrary.find(app, prefs.value, catalog.value.catalogId)?.languages?.singleOrNull().orEmpty() })
-        enqueue(source)
+        enqueue(source, Opds.bookPage(entry, link.url), alreadyRetried = false)
     }
 
-    private suspend fun enqueue(source: CatalogQueue.Source) {
-        catalogRequest = source
+    private suspend fun enqueue(source: CatalogQueue.Source, browserUrl: String?, alreadyRetried: Boolean) {
         val id = CatalogQueue.add(app, source)
+        dismissCatalogDownloadPrompt()
         download.value = id
         downloadJob?.cancel()
         downloadJob = viewModelScope.launch {
@@ -463,8 +480,13 @@ internal class ReaderViewModel(application: Application) : AndroidViewModel(appl
                     if (state.outputData.getBoolean("duplicate", false)) duplicate.value = book
                     else { selected.value = book.id; info.value = app.text(R.string.book_added_preparing) }
                 } else if (challenge != null) {
-                    catalog.update { it.copy(challenge = challenge, issue = app.text(R.string.catalog_needs_confirmation)) }
-                    catalogRetry = { operation { catalogRequest?.let { enqueue(it) } } }
+                    if (Opds.isChitanka(source.url)) {
+                        downloadPrompt.value = CatalogDownloadPrompt(source.title, browserUrl ?: "https://chitanka.info/", !alreadyRetried)
+                        if (!alreadyRetried) downloadRetry = { operation { enqueue(source, browserUrl, alreadyRetried = true) } }
+                    } else {
+                        catalog.update { it.copy(challenge = challenge, issue = app.text(R.string.catalog_needs_confirmation)) }
+                        catalogRetry = { operation { enqueue(source, browserUrl, alreadyRetried) } }
+                    }
                 } else if (state.state == WorkInfo.State.FAILED) {
                     error.value = state.outputData.getString("reason") ?: app.text(R.string.book_download_failed)
                 }
@@ -478,6 +500,17 @@ internal class ReaderViewModel(application: Application) : AndroidViewModel(appl
         android.webkit.CookieManager.getInstance().flush()
         catalog.update { it.copy(challenge = "") }
         catalogRetry?.invoke()
+    }
+
+    fun retryCatalogDownload() {
+        val retry = downloadRetry ?: return
+        dismissCatalogDownloadPrompt()
+        retry()
+    }
+
+    fun dismissCatalogDownloadPrompt() {
+        downloadRetry = null
+        downloadPrompt.value = null
     }
 
     fun operation(action: suspend () -> Unit): Job = viewModelScope.launch {

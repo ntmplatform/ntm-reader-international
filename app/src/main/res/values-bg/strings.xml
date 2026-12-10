@@ -400,4 +400,7 @@
     <string name="developer_website">Уебсайт на разработчика</string>
     <string name="bulgarian_reader_link">Търсите безплатния български четец? → NTM Reader</string>
     <string name="welcome_developer_credit">от NTM PLATFORM</string>
+    <string name="chitanka_retry_download">Опитай изтеглянето отново</string>
+    <string name="chitanka_open_book_in_browser">Отвори книгата в браузъра</string>
+    <string name="catalog_saved_page">Показваме запазения каталог.</string>
 </resources>

@@ -48,6 +48,7 @@ internal fun CatalogScreen(model: ReaderViewModel, page: CatalogPage, prefs: Map
     val context = LocalContext.current
     val scheme = MaterialTheme.colorScheme
     val download by model.downloadState.collectAsState()
+    val downloadPrompt by model.downloadPrompt.collectAsState()
     var query by rememberSaveable { mutableStateOf("") }
     var choose by remember { mutableStateOf(false) }
     var showChallenge by rememberSaveable { mutableStateOf(false) }
@@ -108,7 +109,18 @@ internal fun CatalogScreen(model: ReaderViewModel, page: CatalogPage, prefs: Map
                 Text(page.trail.drop(1).joinToString(" / ") { it.second }, maxLines = 2, overflow = TextOverflow.Ellipsis,
                     style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
             }
-            if (page.issue.isNotBlank()) Column(Modifier.padding(top = 12.dp)) {
+            if (page.issue.isNotBlank() && Opds.isChitanka(current.root) && page.challenge.isBlank()) {
+                Column(Modifier.padding(top = 12.dp).fillMaxWidth().clip(RoundedCornerShape(16.dp))
+                    .background(scheme.surface).padding(12.dp)) {
+                    Text(page.issue, style = MaterialTheme.typography.bodyMedium)
+                    FlowRow {
+                        TextButton(onClick = {
+                            runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://chitanka.info/"))) }
+                        }) { Text("chitanka.info") }
+                        TextButton(onClick = model::retryCatalog) { Text(stringResource(R.string.try_again)) }
+                    }
+                }
+            } else if (page.issue.isNotBlank()) Column(Modifier.padding(top = 12.dp)) {
                 NoticeCard(page.issue, error = true, action = stringResource(if (page.challenge.isNotBlank()) R.string.open_check else R.string.try_again)) {
                     if (page.challenge.isNotBlank()) showChallenge = true else model.retryCatalog()
                 }
@@ -198,6 +210,28 @@ internal fun CatalogScreen(model: ReaderViewModel, page: CatalogPage, prefs: Map
                 Text(CatalogLibrary.hostOf(current.root))
             }
         } }, confirmButton = { TextButton(onClick = { model.set("seenCatalog:${current.id}", "yes") }) { Text(stringResource(R.string.ok_got_it)) } })
+    downloadPrompt?.let { prompt ->
+        AlertDialog(
+            onDismissRequest = model::dismissCatalogDownloadPrompt,
+            title = { Text(prompt.title) },
+            text = {
+                Column {
+                    if (prompt.canRetry) Text(stringResource(R.string.catalog_needs_confirmation))
+                    Text(stringResource(R.string.welcome_share_body))
+                    TextButton(onClick = {
+                        runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(prompt.browserUrl))) }
+                            .onSuccess { model.dismissCatalogDownloadPrompt() }
+                    }) { Text(stringResource(R.string.chitanka_open_book_in_browser)) }
+                }
+            },
+            confirmButton = {
+                if (prompt.canRetry) TextButton(onClick = model::retryCatalogDownload) {
+                    Text(stringResource(R.string.chitanka_retry_download))
+                }
+            },
+            dismissButton = { TextButton(onClick = model::dismissCatalogDownloadPrompt) { Text(stringResource(R.string.close)) } }
+        )
+    }
     if (showChallenge && page.challenge.isNotBlank()) ChallengeDialog(page.challenge, { showChallenge = false }) {
         showChallenge = false; model.retryCatalog()
     }

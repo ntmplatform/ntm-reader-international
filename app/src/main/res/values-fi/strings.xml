@@ -400,4 +400,7 @@
     <string name="developer_website">Kehittäjän verkkosivusto</string>
     <string name="bulgarian_reader_link">Etsitkö ilmaista bulgariankielistä lukusovellusta? → NTM Reader</string>
     <string name="welcome_developer_credit">Kehittäjä: NTM PLATFORM</string>
+    <string name="chitanka_retry_download">Yritä latausta uudelleen</string>
+    <string name="chitanka_open_book_in_browser">Avaa kirja selaimessa</string>
+    <string name="catalog_saved_page">Näytetään tallennettu luettelo.</string>
 </resources>

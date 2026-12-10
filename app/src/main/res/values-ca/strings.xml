@@ -402,4 +402,7 @@
     <string name="developer_website">Lloc web del desenvolupador</string>
     <string name="bulgarian_reader_link">Busques el lector gratuït en búlgar? → NTM Reader</string>
     <string name="welcome_developer_credit">De NTM PLATFORM</string>
+    <string name="chitanka_retry_download">Torna a provar la baixada</string>
+    <string name="chitanka_open_book_in_browser">Obre el llibre al navegador</string>
+    <string name="catalog_saved_page">Es mostra el catàleg desat.</string>
 </resources>

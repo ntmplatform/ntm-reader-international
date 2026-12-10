@@ -402,4 +402,7 @@
     <string name="developer_website">Izstrādātāja vietne</string>
     <string name="bulgarian_reader_link">Meklējat bezmaksas lasītāju bulgāru valodā? → NTM Reader</string>
     <string name="welcome_developer_credit">Izstrādātājs: NTM PLATFORM</string>
+    <string name="chitanka_retry_download">Mēģināt lejupielādēt vēlreiz</string>
+    <string name="chitanka_open_book_in_browser">Atvērt grāmatu pārlūkā</string>
+    <string name="catalog_saved_page">Tiek rādīts saglabātais katalogs.</string>
 </resources>

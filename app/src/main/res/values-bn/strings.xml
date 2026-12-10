@@ -400,4 +400,7 @@
     <string name="developer_website">ডেভেলপারের ওয়েবসাইট</string>
     <string name="bulgarian_reader_link">বিনামূল্যের বুলগেরীয় রিডার খুঁজছেন? → NTM Reader</string>
     <string name="welcome_developer_credit">NTM PLATFORM-এর তৈরি</string>
+    <string name="chitanka_retry_download">আবার ডাউনলোডের চেষ্টা করুন</string>
+    <string name="chitanka_open_book_in_browser">ব্রাউজারে বইটি খুলুন</string>
+    <string name="catalog_saved_page">সংরক্ষিত ক্যাটালগ দেখানো হচ্ছে।</string>
 </resources>

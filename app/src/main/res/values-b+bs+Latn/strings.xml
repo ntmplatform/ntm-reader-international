@@ -402,4 +402,7 @@
     <string name="developer_website">Web-stranica programera</string>
     <string name="bulgarian_reader_link">Tražite besplatni bugarski čitač? → NTM Reader</string>
     <string name="welcome_developer_credit">Razvio NTM PLATFORM</string>
+    <string name="chitanka_retry_download">Pokušaj ponovo preuzeti</string>
+    <string name="chitanka_open_book_in_browser">Otvori knjigu u pregledniku</string>
+    <string name="catalog_saved_page">Prikazan je sačuvani katalog.</string>
 </resources>

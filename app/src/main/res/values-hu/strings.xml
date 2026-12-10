@@ -400,4 +400,7 @@
     <string name="developer_website">A fejlesztő webhelye</string>
     <string name="bulgarian_reader_link">Az ingyenes bolgár olvasót keresed? → NTM Reader</string>
     <string name="welcome_developer_credit">Fejlesztő: NTM PLATFORM</string>
+    <string name="chitanka_retry_download">Letöltés újrapróbálása</string>
+    <string name="chitanka_open_book_in_browser">Könyv megnyitása böngészőben</string>
+    <string name="catalog_saved_page">A mentett katalógus látható.</string>
 </resources>

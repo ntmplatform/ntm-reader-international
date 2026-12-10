@@ -400,4 +400,7 @@
     <string name="developer_website">Arendaja veebisait</string>
     <string name="bulgarian_reader_link">Otsid tasuta bulgaariakeelset lugemisrakendust? → NTM Reader</string>
     <string name="welcome_developer_credit">Arendaja: NTM PLATFORM</string>
+    <string name="chitanka_retry_download">Proovi uuesti alla laadida</string>
+    <string name="chitanka_open_book_in_browser">Ava raamat brauseris</string>
+    <string name="catalog_saved_page">Kuvatakse salvestatud kataloogi.</string>
 </resources>

@@ -408,4 +408,7 @@
     <string name="developer_website">موقع المطوّر</string>
     <string name="bulgarian_reader_link">هل تبحث عن قارئ الكتب البلغاري المجاني؟ → NTM Reader</string>
     <string name="welcome_developer_credit">من NTM PLATFORM</string>
+    <string name="chitanka_retry_download">إعادة محاولة التنزيل</string>
+    <string name="chitanka_open_book_in_browser">فتح الكتاب في المتصفح</string>
+    <string name="catalog_saved_page">نعرض الفهرس المحفوظ.</string>
 </resources>
