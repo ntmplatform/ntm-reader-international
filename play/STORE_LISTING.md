@@ -40,7 +40,7 @@ PRIVACY
 No account, no ads, no analytics. Book files stay on your phone. If you choose a cloud voice, passages are sent to the provider you configure. Android system voices follow your speech engine’s settings.
 
 OPEN SOURCE
-NTM Reader International is free software under the GNU AGPL-3.0. The complete source code: https://github.com/ntmplatform/ntm-reader-international
+NTM Reader International is free software under the GNU AGPL-3.0. The product page links to the complete source code: https://ntmplatform.com/en/ntm-reader-international/
 
 ## Bulgarian (bg)
 
@@ -82,4 +82,4 @@ NTM Reader International чете електронните ви книги на 
 Без профил, без реклами, без анализи. Файловете на книгите остават на телефона. При избор на облачен глас откъсите се изпращат към посочения от вас доставчик. Системните гласове следват настройките на гласовия двигател на Android.
 
 ОТВОРЕН КОД
-NTM Reader International е свободен софтуер под лиценз GNU AGPL-3.0. Пълният изходен код: https://github.com/ntmplatform/ntm-reader-international
+NTM Reader International е свободен софтуер под лиценз GNU AGPL-3.0. Страницата на приложението съдържа линк към пълния изходен код: https://ntmplatform.com/bg/ntm-reader-international/

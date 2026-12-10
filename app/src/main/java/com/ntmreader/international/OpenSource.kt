@@ -5,7 +5,7 @@ internal data class Component(val name: String, val license: String, val url: St
 
 internal object OpenSource {
     val COMPONENTS = listOf(
-        Component("NTM Reader International", "AGPL-3.0-only", SOURCE_URL, "This app; complete corresponding source."),
+        Component("NTM Reader International", "AGPL-3.0-only", SOURCE_PAGE_URL, "This app; complete corresponding source."),
         Component("Glas BG (BRAIN++, monydochev/bgmtts 0.3.2) and its three ONNX models", "MIT", "https://github.com/monydochev/bgmtts",
             "Copyright (c) 2026 Mony Dochev"),
         Component("ONNX Runtime for Android 1.24.3", "MIT", "https://github.com/microsoft/onnxruntime"),

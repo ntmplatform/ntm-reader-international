@@ -85,8 +85,6 @@ bundletool install-apks --apks /tmp/ntm.apks
 
 ## 6. Before uploading
 
-- Replace the placeholder `SOURCE_URL` in `ReaderSettings.kt` (and in `NOTICE`, the store listing) with the real
-  public repository and push the exact source of the release there (AGPL-3.0).
-- Publish the privacy policy (`PRIVACY.md`) at a public URL and update `PRIVACY_URL` in `ReaderSettings.kt` if it
-  differs.
+- Push the exact source of the release to the public repository listed in `NOTICE`. The app and store listing direct readers to the [product page](https://ntmplatform.com/en/ntm-reader-international/), which links to the repository.
+- Verify that the [English policy](https://ntmplatform.com/en/ntm-reader-international/privacy-policy/) and [Bulgarian policy](https://ntmplatform.com/bg/ntm-reader-international/poveritelnost/) are publicly accessible. Enter the app-specific policy URL in Play Console.
 - Fill in the Data safety form from `PRIVACY.md` and the store listing from `play/STORE_LISTING.md`.

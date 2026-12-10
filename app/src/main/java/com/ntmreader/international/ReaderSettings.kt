@@ -39,9 +39,10 @@ import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
 internal const val DEVELOPER_WEBSITE_URL = "https://ntmplatform.com/"
-internal const val PRIVACY_URL = "https://ntmplatform.com/en/ntm-reader-international/privacy-policy/"
+private const val PRIVACY_URL = "https://ntmplatform.com/en/ntm-reader-international/privacy-policy/"
+private const val BULGARIAN_PRIVACY_URL = "https://ntmplatform.com/bg/ntm-reader-international/poveritelnost/"
 
-internal const val SOURCE_URL = "https://github.com/ntmplatform/ntm-reader-international"
+internal const val SOURCE_PAGE_URL = "https://ntmplatform.com/en/ntm-reader-international/"
 private const val BULGARIAN_READER_PLAY_URL = "https://play.google.com/store/apps/details?id=bg.krasimira.reader"
 
 /** Grouped settings; each row opens a sheet or dialog. */
@@ -88,7 +89,6 @@ internal fun SettingsScreen(model: ReaderViewModel, prefs: Map<String, String>, 
                 "light" -> R.string.theme_light; "dark" -> R.string.theme_dark; else -> R.string.theme_system })) { open = "theme" }
             SettingsRow(stringResource(R.string.about_and_privacy), "", onClick = onAbout)
             SettingsRow(stringResource(R.string.open_source_licenses), "", onClick = onLicenses)
-            SettingsRow(stringResource(R.string.source_code), "AGPL-3.0") { open = "source" }
         }
     }
 
@@ -141,12 +141,6 @@ internal fun SettingsScreen(model: ReaderViewModel, prefs: Map<String, String>, 
         "dictionary" -> DictionaryDialog(model, prefs) { open = "" }
         "catalog" -> CatalogsSheet(model, prefs) { open = "" }
         "ocr" -> OcrSheet(model) { open = "" }
-        "source" -> AlertDialog(onDismissRequest = { open = "" }, title = { Text(stringResource(R.string.source_code)) },
-            text = { Text(stringResource(R.string.source_code_body, SOURCE_URL)) },
-            confirmButton = { TextButton(onClick = {
-                runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(SOURCE_URL))) }; open = ""
-            }) { Text(stringResource(R.string.open)) } },
-            dismissButton = { TextButton(onClick = { open = "" }) { Text(stringResource(R.string.close)) } })
         "theme" -> AlertDialog(onDismissRequest = { open = "" }, title = { Text(stringResource(R.string.theme)) },
             text = { Column { for ((key, title) in listOf("system" to R.string.theme_system, "light" to R.string.theme_light, "dark" to R.string.theme_dark)) {
                 Row(Modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { model.set("theme", key); open = "" },
@@ -343,6 +337,7 @@ private fun SettingSlider(label: String, current: Float, range: ClosedFloatingPo
 internal fun AboutScreen(onBack: () -> Unit, onLicenses: () -> Unit) {
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
+    val isBulgarian = AppLanguage.current(context) == "bg"
     val scheme = MaterialTheme.colorScheme
     Column(Modifier.fillMaxSize().background(scheme.background).systemBarsPadding()) {
         IconButton(onClick = onBack, modifier = Modifier.padding(start = 4.dp, top = 8.dp)) { Icon(LyraIcons.Back, stringResource(R.string.back)) }
@@ -356,20 +351,17 @@ internal fun AboutScreen(onBack: () -> Unit, onLicenses: () -> Unit) {
             Text(stringResource(R.string.catalog_copyright_generic), style = MaterialTheme.typography.bodySmall, color = scheme.onSurfaceVariant)
             Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(scheme.surface)) {
                 SettingsRow(stringResource(R.string.privacy_policy), "", first = true) {
-                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_URL))) }
+                    runCatching { uriHandler.openUri(if (isBulgarian) BULGARIAN_PRIVACY_URL else PRIVACY_URL) }
                 }
                 SettingsRow(stringResource(R.string.developer_website), "ntmplatform.com", multiline = true) {
                     runCatching { uriHandler.openUri(DEVELOPER_WEBSITE_URL) }
                 }
-                if (AppLanguage.current(context) != "bg") {
+                if (!isBulgarian) {
                     SettingsRow(stringResource(R.string.bulgarian_reader_link), "", multiline = true) {
                         runCatching { uriHandler.openUri(BULGARIAN_READER_PLAY_URL) }
                     }
                 }
                 SettingsRow(stringResource(R.string.open_source_licenses), "", onClick = onLicenses)
-                SettingsRow(stringResource(R.string.source_code), "AGPL-3.0") {
-                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(SOURCE_URL))) }
-                }
             }
         }
     }
@@ -388,7 +380,7 @@ internal fun LicensesScreen(onBack: () -> Unit) {
         }
         LazyColumn(contentPadding = PaddingValues(start = 20.dp, end = 20.dp, bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             item {
-                Text(stringResource(R.string.licenses_intro, SOURCE_URL), style = MaterialTheme.typography.bodyMedium)
+                Text(stringResource(R.string.licenses_intro, SOURCE_PAGE_URL), style = MaterialTheme.typography.bodyMedium)
                 SectionLabel(stringResource(R.string.components), Modifier.padding(top = 16.dp))
             }
             items(OpenSource.COMPONENTS) { component ->

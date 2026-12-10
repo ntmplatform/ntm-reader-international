@@ -8,7 +8,7 @@ NTM Reader International is an Android ebook reader and text-to-speech player. I
 - Book language is detected on import and can be changed from the book menu. It controls sentence segmentation, voice selection, pronunciation dictionaries and the OCR language independently of the interface.
 - Glas BG is bundled. Downloadable Piper, Kokoro and Coqui models are managed in **Settings → Downloaded voices**. Android system voices and the bundled eSpeak NG fallback are available where supported. Optional Azure Speech, Google Cloud TTS and ElevenLabs require your own credentials.
 - The middle tab displays the selected OPDS catalog. Use the catalog switcher or manage catalogs in Settings. Catalogs and book downloads depend on their providers. See [catalog availability](CATALOGS_STATUS.md).
-- For current verification results, see [HANDOFF.txt](HANDOFF.txt). For release instructions and the unsigned bundle path, see [RELEASE.md](RELEASE.md). The AGPL source offer still uses a placeholder repository URL pending the owner's address.
+- For current verification results, see [HANDOFF.txt](HANDOFF.txt). For release instructions, see [RELEASE.md](RELEASE.md). The [product page](https://ntmplatform.com/en/ntm-reader-international/) links to the AGPL source repository.
 
 ## Български
 
