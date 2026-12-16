@@ -403,4 +403,11 @@
     <string name="chitanka_retry_download">Proovi uuesti alla laadida</string>
     <string name="chitanka_open_book_in_browser">Ava raamat brauseris</string>
     <string name="catalog_saved_page">Kuvatakse salvestatud kataloogi.</string>
+    <string name="sleep_resume_title">Jätka kuulamist?</string>
+    <string name="sleep_resume_body">Taimer peatas „%1$s“. Kust jätkata?</string>
+    <string name="sleep_resume_back_5">Keri 5 minutit tagasi</string>
+    <string name="sleep_resume_back_10">Keri 10 minutit tagasi</string>
+    <string name="sleep_resume_back_15">Keri 15 minutit tagasi</string>
+    <string name="sleep_resume_new_timer">Seadista uus taimer</string>
+    <string name="sleep_resume_continue">Jätka samast kohast</string>
 </resources>

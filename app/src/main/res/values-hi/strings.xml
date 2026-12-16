@@ -403,4 +403,11 @@
     <string name="chitanka_retry_download">दोबारा डाउनलोड करें</string>
     <string name="chitanka_open_book_in_browser">ब्राउज़र में किताब खोलें</string>
     <string name="catalog_saved_page">सहेजी गई सूची दिखाई जा रही है।</string>
+    <string name="sleep_resume_title">सुनना जारी रखें?</string>
+    <string name="sleep_resume_body">टाइमर ने „%1$s“ रोक दिया। कहाँ से जारी रखूँ?</string>
+    <string name="sleep_resume_back_5">5 मिनट पीछे जाएँ</string>
+    <string name="sleep_resume_back_10">10 मिनट पीछे जाएँ</string>
+    <string name="sleep_resume_back_15">15 मिनट पीछे जाएँ</string>
+    <string name="sleep_resume_new_timer">नया टाइमर सेट करें</string>
+    <string name="sleep_resume_continue">उसी जगह से जारी रखें</string>
 </resources>

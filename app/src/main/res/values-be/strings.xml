@@ -407,4 +407,11 @@
     <string name="chitanka_retry_download">Паўтарыць спампоўку</string>
     <string name="chitanka_open_book_in_browser">Адкрыць кнігу ў браўзеры</string>
     <string name="catalog_saved_page">Паказаны захаваны каталог.</string>
+    <string name="sleep_resume_title">Аднавіць слуханне?</string>
+    <string name="sleep_resume_body">Таймер спыніў «%1$s». Адкуль працягнуць?</string>
+    <string name="sleep_resume_back_5">Адматаваць 5 хвілін назад</string>
+    <string name="sleep_resume_back_10">Адматаваць 10 хвілін назад</string>
+    <string name="sleep_resume_back_15">Адматаваць 15 хвілін назад</string>
+    <string name="sleep_resume_new_timer">Наладзіць новы таймер</string>
+    <string name="sleep_resume_continue">Працягнуць з таго ж месца</string>
 </resources>

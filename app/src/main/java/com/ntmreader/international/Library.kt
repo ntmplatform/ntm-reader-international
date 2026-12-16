@@ -125,6 +125,7 @@ class KrasimiraApp : Application() {
         .addMigrations(SEEN_FILES_MIGRATION, BOOK_LANGUAGE_MIGRATION).build() }
     internal val settings by lazy { Settings(this) }
     internal val secrets by lazy { SecretStore(this) }
+    internal val sleepResume by lazy { SleepResumeStore(PrefsSleepResumeStorage(this)) }
     internal val library by lazy { LibraryRepository(this, database.books()) }
     internal val speech by lazy { SpeechEngines(this) }
     internal val cache by lazy { SpeechCache(this) }

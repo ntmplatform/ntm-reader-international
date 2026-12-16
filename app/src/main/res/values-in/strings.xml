@@ -403,4 +403,11 @@
     <string name="chitanka_retry_download">Coba unduh lagi</string>
     <string name="chitanka_open_book_in_browser">Buka buku di browser</string>
     <string name="catalog_saved_page">Menampilkan katalog tersimpan.</string>
+    <string name="sleep_resume_title">Lanjutkan mendengarkan?</string>
+    <string name="sleep_resume_body">Timer menghentikan „%1$s“. Dari mana melanjutkan?</string>
+    <string name="sleep_resume_back_5">Mundur 5 menit</string>
+    <string name="sleep_resume_back_10">Mundur 10 menit</string>
+    <string name="sleep_resume_back_15">Mundur 15 menit</string>
+    <string name="sleep_resume_new_timer">Atur timer baru</string>
+    <string name="sleep_resume_continue">Lanjutkan dari posisi yang sama</string>
 </resources>

@@ -403,4 +403,11 @@
     <string name="chitanka_retry_download">আবার ডাউনলোডের চেষ্টা করুন</string>
     <string name="chitanka_open_book_in_browser">ব্রাউজারে বইটি খুলুন</string>
     <string name="catalog_saved_page">সংরক্ষিত ক্যাটালগ দেখানো হচ্ছে।</string>
+    <string name="sleep_resume_title">শোনা চালিয়ে যাবেন?</string>
+    <string name="sleep_resume_body">টাইমার „%1$s“ থামিয়েছে। কোথা থেকে চালিয়ে যাব?</string>
+    <string name="sleep_resume_back_5">5 মিনিট পিছনে যান</string>
+    <string name="sleep_resume_back_10">10 মিনিট পিছনে যান</string>
+    <string name="sleep_resume_back_15">15 মিনিট পিছনে যান</string>
+    <string name="sleep_resume_new_timer">নতুন টাইমার সেট করুন</string>
+    <string name="sleep_resume_continue">একই জায়গা থেকে চালিয়ে যান</string>
 </resources>

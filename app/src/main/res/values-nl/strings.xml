@@ -403,4 +403,11 @@
     <string name="chitanka_retry_download">Download opnieuw proberen</string>
     <string name="chitanka_open_book_in_browser">Boek openen in de browser</string>
     <string name="catalog_saved_page">De opgeslagen catalogus wordt getoond.</string>
+    <string name="sleep_resume_title">Verder luisteren?</string>
+    <string name="sleep_resume_body">De timer stopte „%1$s“. Waar zal ik verdergaan?</string>
+    <string name="sleep_resume_back_5">Spoel 5 minuten terug</string>
+    <string name="sleep_resume_back_10">Spoel 10 minuten terug</string>
+    <string name="sleep_resume_back_15">Spoel 15 minuten terug</string>
+    <string name="sleep_resume_new_timer">Nieuwe timer instellen</string>
+    <string name="sleep_resume_continue">Doorgaan vanaf dezelfde plek</string>
 </resources>

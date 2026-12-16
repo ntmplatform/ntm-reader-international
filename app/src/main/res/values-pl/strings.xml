@@ -407,4 +407,11 @@
     <string name="chitanka_retry_download">Ponów pobieranie</string>
     <string name="chitanka_open_book_in_browser">Otwórz książkę w przeglądarce</string>
     <string name="catalog_saved_page">Wyświetlono zapisany katalog.</string>
+    <string name="sleep_resume_title">Wznowić słuchanie?</string>
+    <string name="sleep_resume_body">Wyłącznik czasowy zatrzymał „%1$s“. Od którego miejsca kontynuować?</string>
+    <string name="sleep_resume_back_5">Cofnij o 5 minut</string>
+    <string name="sleep_resume_back_10">Cofnij o 10 minut</string>
+    <string name="sleep_resume_back_15">Cofnij o 15 minut</string>
+    <string name="sleep_resume_new_timer">Ustaw nowy wyłącznik czasowy</string>
+    <string name="sleep_resume_continue">Kontynuuj od tego samego miejsca</string>
 </resources>

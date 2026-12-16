@@ -405,4 +405,11 @@
     <string name="chitanka_retry_download">Pokušaj preuzeti ponovno</string>
     <string name="chitanka_open_book_in_browser">Otvori knjigu u pregledniku</string>
     <string name="catalog_saved_page">Prikazuje se spremljeni katalog.</string>
+    <string name="sleep_resume_title">Nastavi slušanje?</string>
+    <string name="sleep_resume_body">Mjerač vremena zaustavio je „%1$s“. Odakle da nastavim?</string>
+    <string name="sleep_resume_back_5">Vrati 5 minuta unatrag</string>
+    <string name="sleep_resume_back_10">Vrati 10 minuta unatrag</string>
+    <string name="sleep_resume_back_15">Vrati 15 minuta unatrag</string>
+    <string name="sleep_resume_new_timer">Postavi novi mjerač vremena</string>
+    <string name="sleep_resume_continue">Nastavi s istog mjesta</string>
 </resources>

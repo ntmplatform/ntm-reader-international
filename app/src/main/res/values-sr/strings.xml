@@ -405,4 +405,11 @@
     <string name="chitanka_retry_download">Покушај поново да преузмеш</string>
     <string name="chitanka_open_book_in_browser">Отвори књигу у прегледачу</string>
     <string name="catalog_saved_page">Приказујемо сачувани каталог.</string>
+    <string name="sleep_resume_title">Настави слушање?</string>
+    <string name="sleep_resume_body">Тајмер је зауставио „%1$s“. Одакле да наставим?</string>
+    <string name="sleep_resume_back_5">Врати 5 минута уназад</string>
+    <string name="sleep_resume_back_10">Врати 10 минута уназад</string>
+    <string name="sleep_resume_back_15">Врати 15 минута уназад</string>
+    <string name="sleep_resume_new_timer">Подеси нови тајмер</string>
+    <string name="sleep_resume_continue">Настави са истог места</string>
 </resources>

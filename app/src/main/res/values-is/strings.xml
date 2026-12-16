@@ -403,4 +403,11 @@
     <string name="chitanka_retry_download">Reyna niðurhal aftur</string>
     <string name="chitanka_open_book_in_browser">Opna bókina í vafranum</string>
     <string name="catalog_saved_page">Vistaða skráin er sýnd.</string>
+    <string name="sleep_resume_title">Halda hlustun áfram?</string>
+    <string name="sleep_resume_body">Tímastillirinn stöðvaði „%1$s“. Hvaðan á að halda áfram?</string>
+    <string name="sleep_resume_back_5">Fara 5 mínútur til baka</string>
+    <string name="sleep_resume_back_10">Fara 10 mínútur til baka</string>
+    <string name="sleep_resume_back_15">Fara 15 mínútur til baka</string>
+    <string name="sleep_resume_new_timer">Stilla nýjan tímastilli</string>
+    <string name="sleep_resume_continue">Halda áfram frá sama stað</string>
 </resources>

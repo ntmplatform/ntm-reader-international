@@ -403,4 +403,11 @@
     <string name="chitanka_retry_download">Provo ta shkarkosh sërish</string>
     <string name="chitanka_open_book_in_browser">Hap librin në shfletues</string>
     <string name="catalog_saved_page">Po shfaqet katalogu i ruajtur.</string>
+    <string name="sleep_resume_title">Të vazhdoj dëgjimin?</string>
+    <string name="sleep_resume_body">Kohëmatësi ndaloi „%1$s“. Nga ku të vazhdoj?</string>
+    <string name="sleep_resume_back_5">Kthehu 5 minuta prapa</string>
+    <string name="sleep_resume_back_10">Kthehu 10 minuta prapa</string>
+    <string name="sleep_resume_back_15">Kthehu 15 minuta prapa</string>
+    <string name="sleep_resume_new_timer">Cakto një kohëmatës të ri</string>
+    <string name="sleep_resume_continue">Vazhdo nga e njëjta pikë</string>
 </resources>

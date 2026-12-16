@@ -403,4 +403,11 @@
     <string name="chitanka_retry_download">Опитай изтеглянето отново</string>
     <string name="chitanka_open_book_in_browser">Отвори книгата в браузъра</string>
     <string name="catalog_saved_page">Показваме запазения каталог.</string>
+    <string name="sleep_resume_title">Възобнови слушането?</string>
+    <string name="sleep_resume_body">Таймерът спря „%1$s“. Откъде да продължа?</string>
+    <string name="sleep_resume_back_5">Върни 5 минути назад</string>
+    <string name="sleep_resume_back_10">Върни 10 минути назад</string>
+    <string name="sleep_resume_back_15">Върни 15 минути назад</string>
+    <string name="sleep_resume_new_timer">Настрой нов таймер</string>
+    <string name="sleep_resume_continue">Продължи от същото място</string>
 </resources>

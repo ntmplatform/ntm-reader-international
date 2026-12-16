@@ -403,4 +403,11 @@
     <string name="chitanka_retry_download">Yritä latausta uudelleen</string>
     <string name="chitanka_open_book_in_browser">Avaa kirja selaimessa</string>
     <string name="catalog_saved_page">Näytetään tallennettu luettelo.</string>
+    <string name="sleep_resume_title">Jatka kuuntelua?</string>
+    <string name="sleep_resume_body">Ajastin pysäytti kirjan „%1$s“. Mistä jatketaan?</string>
+    <string name="sleep_resume_back_5">Kelaa 5 minuuttia taaksepäin</string>
+    <string name="sleep_resume_back_10">Kelaa 10 minuuttia taaksepäin</string>
+    <string name="sleep_resume_back_15">Kelaa 15 minuuttia taaksepäin</string>
+    <string name="sleep_resume_new_timer">Aseta uusi ajastin</string>
+    <string name="sleep_resume_continue">Jatka samasta kohdasta</string>
 </resources>

@@ -407,4 +407,11 @@
     <string name="chitanka_retry_download">Zkusit stáhnout znovu</string>
     <string name="chitanka_open_book_in_browser">Otevřít knihu v prohlížeči</string>
     <string name="catalog_saved_page">Zobrazuje se uložený katalog.</string>
+    <string name="sleep_resume_title">Pokračovat v poslechu?</string>
+    <string name="sleep_resume_body">Časovač zastavil „%1$s“. Odkud mám pokračovat?</string>
+    <string name="sleep_resume_back_5">Vrátit se o 5 minut zpět</string>
+    <string name="sleep_resume_back_10">Vrátit se o 10 minut zpět</string>
+    <string name="sleep_resume_back_15">Vrátit se o 15 minut zpět</string>
+    <string name="sleep_resume_new_timer">Nastavit nový časovač</string>
+    <string name="sleep_resume_continue">Pokračovat ze stejného místa</string>
 </resources>

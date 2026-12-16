@@ -403,4 +403,11 @@
     <string name="chitanka_retry_download">Prøv å laste ned på nytt</string>
     <string name="chitanka_open_book_in_browser">Åpne boken i nettleseren</string>
     <string name="catalog_saved_page">Den lagrede katalogen vises.</string>
+    <string name="sleep_resume_title">Fortsett lyttingen?</string>
+    <string name="sleep_resume_body">Tidsuret stoppet „%1$s“. Hvor skal jeg fortsette?</string>
+    <string name="sleep_resume_back_5">Spol 5 minutter tilbake</string>
+    <string name="sleep_resume_back_10">Spol 10 minutter tilbake</string>
+    <string name="sleep_resume_back_15">Spol 15 minutter tilbake</string>
+    <string name="sleep_resume_new_timer">Still inn et nytt tidsur</string>
+    <string name="sleep_resume_continue">Fortsett fra samme sted</string>
 </resources>

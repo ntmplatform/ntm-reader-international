@@ -404,4 +404,11 @@
     <string name="chitanka_retry_download">Retry download</string>
     <string name="chitanka_open_book_in_browser">Open the book in the browser</string>
     <string name="catalog_saved_page">Showing the saved catalog.</string>
+    <string name="sleep_resume_title">Resume listening?</string>
+    <string name="sleep_resume_body">The sleep timer stopped “%1$s”. Where should we continue?</string>
+    <string name="sleep_resume_back_5">Go back 5 minutes</string>
+    <string name="sleep_resume_back_10">Go back 10 minutes</string>
+    <string name="sleep_resume_back_15">Go back 15 minutes</string>
+    <string name="sleep_resume_new_timer">Set a new timer</string>
+    <string name="sleep_resume_continue">Continue from the same spot</string>
 </resources>

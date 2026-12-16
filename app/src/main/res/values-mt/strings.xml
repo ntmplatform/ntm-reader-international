@@ -409,4 +409,11 @@
     <string name="chitanka_retry_download">Erġa’ pprova niżżel</string>
     <string name="chitanka_open_book_in_browser">Iftaħ il-ktieb fil-brawżer</string>
     <string name="catalog_saved_page">Qed jintwera l-katalgu ssejvjat.</string>
+    <string name="sleep_resume_title">Tkompli tisma’?</string>
+    <string name="sleep_resume_body">It-timer waqqaf „%1$s“. Minn fejn nibqa’?</string>
+    <string name="sleep_resume_back_5">Mur 5 minuti lura</string>
+    <string name="sleep_resume_back_10">Mur 10 minuti lura</string>
+    <string name="sleep_resume_back_15">Mur 15 minuti lura</string>
+    <string name="sleep_resume_new_timer">Issettja timer ġdid</string>
+    <string name="sleep_resume_continue">Kompl mill-istess post</string>
 </resources>

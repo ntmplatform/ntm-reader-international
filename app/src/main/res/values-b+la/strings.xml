@@ -403,4 +403,11 @@
     <string name="chitanka_retry_download">Iterum conare detrahere</string>
     <string name="chitanka_open_book_in_browser">Librum in navigatro aperi</string>
     <string name="catalog_saved_page">Catalogus servatus ostenditur.</string>
+    <string name="sleep_resume_title">Auditionem resumere?</string>
+    <string name="sleep_resume_body">Horologium librum „%1$s“ sistit. Unde continuare vis?</string>
+    <string name="sleep_resume_back_5">Reverte 5 minuta</string>
+    <string name="sleep_resume_back_10">Reverte 10 minuta</string>
+    <string name="sleep_resume_back_15">Reverte 15 minuta</string>
+    <string name="sleep_resume_new_timer">Horologium novum constitue</string>
+    <string name="sleep_resume_continue">Continua ex eodem loco</string>
 </resources>

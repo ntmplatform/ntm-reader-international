@@ -403,4 +403,11 @@
     <string name="chitanka_retry_download">İndirmeyi yeniden dene</string>
     <string name="chitanka_open_book_in_browser">Kitabı tarayıcıda aç</string>
     <string name="catalog_saved_page">Kaydedilen katalog gösteriliyor.</string>
+    <string name="sleep_resume_title">Dinlemeye devam edilsin mi?</string>
+    <string name="sleep_resume_body">Zamanlayıcı „%1$s“ kitabını durdurdu. Nereden devam edeyim?</string>
+    <string name="sleep_resume_back_5">5 dakika geri sar</string>
+    <string name="sleep_resume_back_10">10 dakika geri sar</string>
+    <string name="sleep_resume_back_15">15 dakika geri sar</string>
+    <string name="sleep_resume_new_timer">Yeni zamanlayıcı ayarla</string>
+    <string name="sleep_resume_continue">Aynı yerden devam et</string>
 </resources>

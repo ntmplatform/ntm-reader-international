@@ -401,4 +401,11 @@
     <string name="chitanka_retry_download">重试下载</string>
     <string name="chitanka_open_book_in_browser">在浏览器中打开这本书</string>
     <string name="catalog_saved_page">正在显示已保存的目录。</string>
+    <string name="sleep_resume_title">继续收听？</string>
+    <string name="sleep_resume_body">定时已停止《%1$s》。要从哪里继续？</string>
+    <string name="sleep_resume_back_5">后退 5 分钟</string>
+    <string name="sleep_resume_back_10">后退 10 分钟</string>
+    <string name="sleep_resume_back_15">后退 15 分钟</string>
+    <string name="sleep_resume_new_timer">设置新定时</string>
+    <string name="sleep_resume_continue">从原位置继续</string>
 </resources>

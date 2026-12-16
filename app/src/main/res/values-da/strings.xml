@@ -403,4 +403,11 @@
     <string name="chitanka_retry_download">Prøv at downloade igen</string>
     <string name="chitanka_open_book_in_browser">Åbn bogen i browseren</string>
     <string name="catalog_saved_page">Det gemte katalog vises.</string>
+    <string name="sleep_resume_title">Genoptag lytning?</string>
+    <string name="sleep_resume_body">Timeren standsede „%1$s“. Hvor skal jeg fortsætte?</string>
+    <string name="sleep_resume_back_5">Spol 5 minutter tilbage</string>
+    <string name="sleep_resume_back_10">Spol 10 minutter tilbage</string>
+    <string name="sleep_resume_back_15">Spol 15 minutter tilbage</string>
+    <string name="sleep_resume_new_timer">Indstil en ny timer</string>
+    <string name="sleep_resume_continue">Fortsæt fra samme sted</string>
 </resources>

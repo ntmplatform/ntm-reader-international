@@ -405,4 +405,11 @@
     <string name="chitanka_retry_download">Mēģināt lejupielādēt vēlreiz</string>
     <string name="chitanka_open_book_in_browser">Atvērt grāmatu pārlūkā</string>
     <string name="catalog_saved_page">Tiek rādīts saglabātais katalogs.</string>
+    <string name="sleep_resume_title">Turpināt klausīšanos?</string>
+    <string name="sleep_resume_body">Taimeris apturēja „%1$s“. No kuras vietas turpināt?</string>
+    <string name="sleep_resume_back_5">Attīt 5 minūtes atpakaļ</string>
+    <string name="sleep_resume_back_10">Attīt 10 minūtes atpakaļ</string>
+    <string name="sleep_resume_back_15">Attīt 15 minūtes atpakaļ</string>
+    <string name="sleep_resume_new_timer">Iestatīt jaunu taimeri</string>
+    <string name="sleep_resume_continue">Turpināt no tās pašas vietas</string>
 </resources>

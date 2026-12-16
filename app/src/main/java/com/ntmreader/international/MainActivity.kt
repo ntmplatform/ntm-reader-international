@@ -29,6 +29,10 @@ import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import com.ntmreader.international.ui.*
 import com.ntmreader.international.ui.theme.LyraTheme
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 
 class MainActivity : AppCompatActivity() {
     private val reader: ReaderViewModel by viewModels()
@@ -94,6 +98,8 @@ private fun ReaderHome(model: ReaderViewModel, prefs: Map<String, String>, syste
     var defaultVoice by remember { mutableStateOf(false) }
     var remove by remember { mutableStateOf(emptySet<String>()) }
     var selection by remember { mutableStateOf(emptySet<String>()) }
+    var sleepResume by remember { mutableStateOf<SleepResume?>(null) }
+    var sleepTimerPrompt by remember { mutableStateOf(false) }
     val snacks = remember { SnackbarHostState() }
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
     var askedNotifications by rememberSaveable { mutableStateOf(false) }
@@ -135,6 +141,13 @@ private fun ReaderHome(model: ReaderViewModel, prefs: Map<String, String>, syste
     }
     fun play(target: Book) { notifications(); model.open(target, play = true) }
 
+    fun resumeFromTimer(event: SleepResume, minutes: Long) {
+        sleepResume = null
+        sleepTimerPrompt = false
+        notifications()
+        model.resumeFromTimer(event, minutes)
+    }
+
     LaunchedEffect(info) {
         if (info.isNotBlank()) { snacks.showSnackbar(info); model.info.value = "" }
     }
@@ -144,6 +157,12 @@ private fun ReaderHome(model: ReaderViewModel, prefs: Map<String, String>, syste
             model.openCatalog(CatalogLibrary.selected(context, model.app.settings.all()).id)
     }
     LaunchedEffect(activeId) { if (activeId == null) readAlong = false }
+    LaunchedEffect(Unit) {
+        val event = withContext(Dispatchers.IO) { model.app.sleepResume.load() } ?: return@LaunchedEffect
+        val found = withTimeoutOrNull(10_000) { model.books.first { list -> list.any { it.id == event.bookId } } }
+        if (found == null) withContext(Dispatchers.IO) { model.app.sleepResume.clear() }
+        else if (!playing.active) sleepResume = event
+    }
     BackHandler(book != null || about || licenses || selection.isNotEmpty() || tab != 0) {
         when {
             readAlong -> readAlong = false
@@ -225,6 +244,31 @@ private fun ReaderHome(model: ReaderViewModel, prefs: Map<String, String>, syste
             title = { Text(stringResource(R.string.delete_confirm_title)) }, text = { Text(stringResource(R.string.delete_confirm_body)) },
             confirmButton = { TextButton(onClick = { model.remove(remove); selection = selection - remove; remove = emptySet() }) { Text(stringResource(R.string.delete)) } },
             dismissButton = { TextButton(onClick = { remove = emptySet() }) { Text(stringResource(R.string.cancel)) } })
+        sleepResume?.let { event ->
+            val resumeBook = books.firstOrNull { it.id == event.bookId }
+            if (resumeBook != null && !sleepTimerPrompt) AlertDialog(onDismissRequest = { sleepResume = null },
+                title = { Text(stringResource(R.string.sleep_resume_title)) },
+                text = {
+                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Text(stringResource(R.string.sleep_resume_body, resumeBook.title))
+                        TextButton(onClick = { resumeFromTimer(event, 5) }) { Text(stringResource(R.string.sleep_resume_back_5)) }
+                        TextButton(onClick = { resumeFromTimer(event, 10) }) { Text(stringResource(R.string.sleep_resume_back_10)) }
+                        TextButton(onClick = { resumeFromTimer(event, 15) }) { Text(stringResource(R.string.sleep_resume_back_15)) }
+                        TextButton(onClick = { sleepTimerPrompt = true; notifications(); model.resumeFromTimer(event, 0) }) { Text(stringResource(R.string.sleep_resume_new_timer)) }
+                    }
+                },
+                confirmButton = { TextButton(onClick = { resumeFromTimer(event, 0) }) { Text(stringResource(R.string.sleep_resume_continue)) } },
+                dismissButton = { TextButton(onClick = { sleepResume = null }) { Text(stringResource(R.string.close)) } })
+        }
+        if (sleepTimerPrompt) sleepResume?.let { event ->
+            TimerSheet(playing.active && playing.bookId == event.bookId, playing.timerMs,
+                onTimer = { minutes ->
+                    model.player("timer", value = minutes)
+                    if (minutes > 0) { sleepResume = null; sleepTimerPrompt = false }
+                },
+                onExtend = { model.player("extend") },
+                onDismiss = { sleepTimerPrompt = false })
+        }
         voiceFor?.let { current ->
             LyraTheme(prefs["theme"]) {
                 VoiceSheet(model, stringResource(R.string.voice_for_book, current.title), current.engine, current.voice,

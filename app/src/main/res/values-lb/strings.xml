@@ -403,4 +403,11 @@
     <string name="chitanka_retry_download">Download nach eng Kéier probéieren</string>
     <string name="chitanka_open_book_in_browser">Buch am Browser opmaachen</string>
     <string name="catalog_saved_page">De gespäicherte Katalog gëtt ugewisen.</string>
+    <string name="sleep_resume_title">Weiderhéieren?</string>
+    <string name="sleep_resume_body">Den Timer huet „%1$s“ gestoppt. Wou soll et weidergoen?</string>
+    <string name="sleep_resume_back_5">5 Minutten zréckspullen</string>
+    <string name="sleep_resume_back_10">10 Minutten zréckspullen</string>
+    <string name="sleep_resume_back_15">15 Minutten zréckspullen</string>
+    <string name="sleep_resume_new_timer">Neien Timer astellen</string>
+    <string name="sleep_resume_continue">Op der selwechter Plaz weiderfueren</string>
 </resources>

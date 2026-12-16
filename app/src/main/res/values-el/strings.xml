@@ -403,4 +403,11 @@
     <string name="chitanka_retry_download">Επανάληψη λήψης</string>
     <string name="chitanka_open_book_in_browser">Άνοιγμα του βιβλίου στο πρόγραμμα περιήγησης</string>
     <string name="catalog_saved_page">Εμφανίζεται ο αποθηκευμένος κατάλογος.</string>
+    <string name="sleep_resume_title">Συνέχεια ακρόασης;</string>
+    <string name="sleep_resume_body">Το χρονόμετρο σταμάτησε το «%1$s». Από πού να συνεχίσω;</string>
+    <string name="sleep_resume_back_5">Επιστροφή 5 λεπτά πίσω</string>
+    <string name="sleep_resume_back_10">Επιστροφή 10 λεπτά πίσω</string>
+    <string name="sleep_resume_back_15">Επιστροφή 15 λεπτά πίσω</string>
+    <string name="sleep_resume_new_timer">Ρύθμιση νέου χρονομέτρου</string>
+    <string name="sleep_resume_continue">Συνέχεια από το ίδιο σημείο</string>
 </resources>

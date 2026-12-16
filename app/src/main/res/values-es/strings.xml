@@ -405,4 +405,11 @@
     <string name="chitanka_retry_download">Reintentar descarga</string>
     <string name="chitanka_open_book_in_browser">Abrir el libro en el navegador</string>
     <string name="catalog_saved_page">Se muestra el catálogo guardado.</string>
+    <string name="sleep_resume_title">¿Reanudar la escucha?</string>
+    <string name="sleep_resume_body">El temporizador detuvo «%1$s». ¿Desde dónde continúo?</string>
+    <string name="sleep_resume_back_5">Retroceder 5 minutos</string>
+    <string name="sleep_resume_back_10">Retroceder 10 minutos</string>
+    <string name="sleep_resume_back_15">Retroceder 15 minutos</string>
+    <string name="sleep_resume_new_timer">Configurar un nuevo temporizador</string>
+    <string name="sleep_resume_continue">Continuar desde el mismo punto</string>
 </resources>

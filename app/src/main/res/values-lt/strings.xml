@@ -407,4 +407,11 @@
     <string name="chitanka_retry_download">Bandyti atsisiųsti dar kartą</string>
     <string name="chitanka_open_book_in_browser">Atidaryti knygą naršyklėje</string>
     <string name="catalog_saved_page">Rodomas išsaugotas katalogas.</string>
+    <string name="sleep_resume_title">Tęsti klausymą?</string>
+    <string name="sleep_resume_body">Laikmatis sustabdė „%1$s“. Nuo kur tęsti?</string>
+    <string name="sleep_resume_back_5">Atsukti 5 minutes atgal</string>
+    <string name="sleep_resume_back_10">Atsukti 10 minutes atgal</string>
+    <string name="sleep_resume_back_15">Atsukti 15 minutes atgal</string>
+    <string name="sleep_resume_new_timer">Nustatyti naują laikmatį</string>
+    <string name="sleep_resume_continue">Tęsti nuo tos pačios vietos</string>
 </resources>

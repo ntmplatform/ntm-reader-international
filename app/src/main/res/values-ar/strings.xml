@@ -411,4 +411,11 @@
     <string name="chitanka_retry_download">إعادة محاولة التنزيل</string>
     <string name="chitanka_open_book_in_browser">فتح الكتاب في المتصفح</string>
     <string name="catalog_saved_page">نعرض الفهرس المحفوظ.</string>
+    <string name="sleep_resume_title">استئناف الاستماع؟</string>
+    <string name="sleep_resume_body">أوقف المؤقت «%1$s». من أين تريد المتابعة؟</string>
+    <string name="sleep_resume_back_5">ارجع 5 دقائق</string>
+    <string name="sleep_resume_back_10">ارجع 10 دقائق</string>
+    <string name="sleep_resume_back_15">ارجع 15 دقيقة</string>
+    <string name="sleep_resume_new_timer">اضبط مؤقتًا جديدًا</string>
+    <string name="sleep_resume_continue">تابع من الموضع نفسه</string>
 </resources>

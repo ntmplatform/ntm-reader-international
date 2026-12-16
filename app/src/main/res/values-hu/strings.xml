@@ -403,4 +403,11 @@
     <string name="chitanka_retry_download">Letöltés újrapróbálása</string>
     <string name="chitanka_open_book_in_browser">Könyv megnyitása böngészőben</string>
     <string name="catalog_saved_page">A mentett katalógus látható.</string>
+    <string name="sleep_resume_title">Folytatod a hallgatást?</string>
+    <string name="sleep_resume_body">Az időzítő leállította a(z) „%1$s“ könyvet. Honnan folytassam?</string>
+    <string name="sleep_resume_back_5">Ugrás 5 perccel vissza</string>
+    <string name="sleep_resume_back_10">Ugrás 10 perccel vissza</string>
+    <string name="sleep_resume_back_15">Ugrás 15 perccel vissza</string>
+    <string name="sleep_resume_new_timer">Új időzítő beállítása</string>
+    <string name="sleep_resume_continue">Folytatás ugyanarról a helyről</string>
 </resources>

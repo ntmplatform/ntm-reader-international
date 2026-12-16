@@ -405,4 +405,11 @@
     <string name="chitanka_retry_download">Torna a provar la baixada</string>
     <string name="chitanka_open_book_in_browser">Obre el llibre al navegador</string>
     <string name="catalog_saved_page">Es mostra el catàleg desat.</string>
+    <string name="sleep_resume_title">Reprendre l’escolta?</string>
+    <string name="sleep_resume_body">El temporitzador ha aturat «%1$s». Des d’on vols continuar?</string>
+    <string name="sleep_resume_back_5">Torna 5 minuts enrere</string>
+    <string name="sleep_resume_back_10">Torna 10 minuts enrere</string>
+    <string name="sleep_resume_back_15">Torna 15 minuts enrere</string>
+    <string name="sleep_resume_new_timer">Configura un nou temporitzador</string>
+    <string name="sleep_resume_continue">Continua des del mateix punt</string>
 </resources>

@@ -405,4 +405,11 @@
     <string name="chitanka_retry_download">Réessayer le téléchargement</string>
     <string name="chitanka_open_book_in_browser">Ouvrir le livre dans le navigateur</string>
     <string name="catalog_saved_page">Le catalogue enregistré est affiché.</string>
+    <string name="sleep_resume_title">Reprendre l’écoute ?</string>
+    <string name="sleep_resume_body">La minuterie a arrêté « %1$s ». Où reprendre ?</string>
+    <string name="sleep_resume_back_5">Revenir 5 minutes en arrière</string>
+    <string name="sleep_resume_back_10">Revenir 10 minutes en arrière</string>
+    <string name="sleep_resume_back_15">Revenir 15 minutes en arrière</string>
+    <string name="sleep_resume_new_timer">Régler une nouvelle minuterie</string>
+    <string name="sleep_resume_continue">Reprendre au même endroit</string>
 </resources>

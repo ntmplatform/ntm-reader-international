@@ -409,4 +409,11 @@
     <string name="chitanka_retry_download">Bain triail eile as an íoslódáil</string>
     <string name="chitanka_open_book_in_browser">Oscail an leabhar sa bhrabhsálaí</string>
     <string name="catalog_saved_page">Tá an chatalóg shábháilte á taispeáint.</string>
+    <string name="sleep_resume_title">Lean leis an éisteacht?</string>
+    <string name="sleep_resume_body">Stop an lasc ama „%1$s“. Cá háit ar a leanfar?</string>
+    <string name="sleep_resume_back_5">Téigh 5 nóiméad siar</string>
+    <string name="sleep_resume_back_10">Téigh 10 nóiméad siar</string>
+    <string name="sleep_resume_back_15">Téigh 15 nóiméad siar</string>
+    <string name="sleep_resume_new_timer">Socraigh lasc ama nua</string>
+    <string name="sleep_resume_continue">Lean ón áit chéanna</string>
 </resources>

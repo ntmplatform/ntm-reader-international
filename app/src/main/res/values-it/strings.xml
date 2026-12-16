@@ -405,4 +405,11 @@
     <string name="chitanka_retry_download">Riprova il download</string>
     <string name="chitanka_open_book_in_browser">Apri il libro nel browser</string>
     <string name="catalog_saved_page">È mostrato il catalogo salvato.</string>
+    <string name="sleep_resume_title">Riprendere l’ascolto?</string>
+    <string name="sleep_resume_body">Il timer ha fermato „%1$s“. Da dove riprendo?</string>
+    <string name="sleep_resume_back_5">Torna indietro di 5 minuti</string>
+    <string name="sleep_resume_back_10">Torna indietro di 10 minuti</string>
+    <string name="sleep_resume_back_15">Torna indietro di 15 minuti</string>
+    <string name="sleep_resume_new_timer">Imposta un nuovo timer</string>
+    <string name="sleep_resume_continue">Riprendi dallo stesso punto</string>
 </resources>

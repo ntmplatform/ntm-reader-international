@@ -407,4 +407,11 @@
     <string name="chitanka_retry_download">Poskusi znova prenesti</string>
     <string name="chitanka_open_book_in_browser">Odpri knjigo v brskalniku</string>
     <string name="catalog_saved_page">Prikazan je shranjeni katalog.</string>
+    <string name="sleep_resume_title">Nadaljuj poslušanje?</string>
+    <string name="sleep_resume_body">Časovnik je ustavil „%1$s“. Kje naj nadaljujem?</string>
+    <string name="sleep_resume_back_5">Previj 5 minut nazaj</string>
+    <string name="sleep_resume_back_10">Previj 10 minut nazaj</string>
+    <string name="sleep_resume_back_15">Previj 15 minut nazaj</string>
+    <string name="sleep_resume_new_timer">Nastavi nov časovnik</string>
+    <string name="sleep_resume_continue">Nadaljuj z istega mesta</string>
 </resources>

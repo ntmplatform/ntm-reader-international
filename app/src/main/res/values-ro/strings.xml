@@ -405,4 +405,11 @@
     <string name="chitanka_retry_download">Reîncearcă descărcarea</string>
     <string name="chitanka_open_book_in_browser">Deschide cartea în browser</string>
     <string name="catalog_saved_page">Se afișează catalogul salvat.</string>
+    <string name="sleep_resume_title">Reluați ascultarea?</string>
+    <string name="sleep_resume_body">Temporizatorul a oprit „%1$s“. De unde să continui?</string>
+    <string name="sleep_resume_back_5">Derulează 5 minute înapoi</string>
+    <string name="sleep_resume_back_10">Derulează 10 minute înapoi</string>
+    <string name="sleep_resume_back_15">Derulează 15 minute înapoi</string>
+    <string name="sleep_resume_new_timer">Setează un temporizator nou</string>
+    <string name="sleep_resume_continue">Continuă din același loc</string>
 </resources>
