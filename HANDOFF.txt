@@ -237,3 +237,15 @@ Logs: .scratch/codex/signing/website-*.log. No device was connected; UI taps wer
 4e034b030713de0128b64c9a576f2476cf6a42799a58fc722c60e28215548aae  NTM-Reader-International-1.0.aab
 
 [2026-12-10 17:07] Codex, macOS ARM64 — production privacy and source links TESTED. ReaderSettings.kt opens the BG privacy policy for Bulgarian and the EN privacy policy for all other locales. Both app-specific policies are HTTP 200. Removed the direct first-party GitHub actions from Settings and About. The licenses screen and store listing point to the official product page, which links to the repository. NOTICE still identifies the upstream repository. Updated README.md, RELEASE.md and play/STORE_LISTING.md. Lint, 45 JVM tests, assembleDebug, assembleRelease and bundleRelease passed. Verified release APK/AAB CN=NTM PLATFORM and refreshed all three installer copies and Gradle outputs. Installed release on emulator-5554, confirmed the installed digest, tested both privacy actions via Chrome address-bar inspection, and restored the original English locale. Logs .scratch/codex/signing/policy-*.log.
+
+[2026-12-16T12:43:21+02:00] Codex / Windows / Xiaomi M2101K6G Android 13 / fix/android-playback-20261216 @ a0e36e8
+A TESTED, B IN PROGRESS. Git main matches origin. Existing executable mode diffs excluded. adb devices -l + pm list packages found neither app. AC power, speaker, 86%. Verified existing APKs with apksigner verify --print-certs and aapt dump badging in PLAYBACK_DIAGNOSTICS/originals.log. First gradlew.bat assembleDebug assembleDebugAndroidTest blocked on missing SDK metadata/license (baseline.log). Android CLI installed platform 37.2. Retrying with PlaybackFixtureTest and PlaybackRecoveryDeviceTest in app/src/androidTest. See PLAYBACK_DIAGNOSTICS/*-base.log. Next verify actual install, then time playback.
+
+[2026-12-16T12:45:34+02:00] Codex / Windows / Xiaomi M2101K6G Android 13 / fix/android-playback-20261216 @ a0e36e8
+D IMPLEMENTED, NOT VERIFIED on device. Candidate local changes to PlaybackService.kt and PlaybackPrefetch.kt in original trees. 12:44:28–12:44:37 JUnitCore PlaybackPrefetchTest passed 3/3 per project (developer/unit.log). No evidence yet attributing the reported interruption to the queue. Baseline worktrees retain unchanged production source.
+
+[2026-12-16T12:47:54+02:00] Codex / Windows / Xiaomi M2101K6G Android 13 / fix/android-playback-20261216 @ a0e36e8
+B TESTED gradlew.bat --max-workers=3 assembleDebug assembleDebugAndroidTest successful in 106 s. Debug 1.0 (1) SHA256 881d2169cb3cd560b5ece3665396a4cbbfd0177f527ad65cc8f1e17e711d3091. See PLAYBACK_DIAGNOSTICS/intl-base.log. Next install baseline/intl and verify via adb.
+
+[2026-12-16T12:48:19+02:00] Codex / Windows / Xiaomi M2101K6G Android 13 / fix/android-playback-20261216 @ a0e36e8
+C IN PROGRESS. 12:47:32–12:48:08 adb install successful. Installed SHA256 matches baseline, debug certificate 20888419dda576ea5763406761c3b4415bd9d13f08fa38068849a994320f5d59. Logs PLAYBACK_DIAGNOSTICS/QA/*-install/events.jsonl. Next recovery and locked playback.
