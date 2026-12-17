@@ -339,3 +339,11 @@ QA FINAL: Glas BG 30min screen-locked PASS (QA/20261216-163026-intl-test: 364/36
 - Intl UI is English (More actions/Stop/Timer/Done); selectors adapted en route. All BLOCKED/FAIL were harness/MIUI/fixture issues, not app defects. Full matrix: runs/FINAL-SUMMARY.json. Merge gate SR6+SR7+SR11 PASS.
 
 [2026-12-17 02:55 Europe/Sofia] SR8 version bump (orchestrator). Tests PASS -> Intl versionCode 1->2, versionName 1.0->1.1 (commit 74d50ac on feature/sleep-timer-resume-20261216). Next: SR9 ff-merge to main + push, build final debug-signed APK from merged main (release-upload keystore NOT on this host -> debug cert only, stated honestly), place versioned APK in project folder keeping old APKs.
+
+[2026-12-17 03:03 Europe/Sofia] SR9 MERGE + final APK DONE (orchestrator).
+- Merge: feature/sleep-timer-resume-20261216 ff-merged into main (linear convention). Intl main c6e929a..90fadac; remote main = 90fadacfe3a80e3d02a4848e7b6d4e53a62c9275 (ls-remote verified). Push successful, no force.
+- Final APK built FROM merged main: worktree PLAYBACK_DIAGNOSTICS/intl detached at 90fadac, gradlew -I ..\qa.gradle :app:assembleDebug (JDK21 Temurin, ANDROID_HOME=PLAYBACK_DIAGNOSTICS/sdk), BUILD SUCCESSFUL 23s.
+- APK: NTM Reader International\NTM-Reader-International-v1.1-code2-sleep-resume.apk (209711126 bytes). package com.ntmreader.international versionCode 2 versionName 1.1. SHA-256 3138E4EA55A786E98105B05DAAB8655AA79CFE104A2AB78F3D23DFC42F45D7B7.
+- Signing: Android Debug cert SHA-256 20888419dda576ea5763406761c3b4415bd9d13f08fa38068849a994320f5d59 (SAME as installed -> data-preserving update). Release-upload keystore NOT on this host -> release-upload signing NOT performed/NOT verified (stated honestly).
+- Verified on phone (Xiaomi Redmi Note 10 Pro, Android 13, ce532683): adb install -r Success; dumpsys versionCode=2 versionName=1.1; app launches to MainActivity, no FATAL. Old APKs preserved. PIN 130613 restored+verified, screen re-locked.
+- Foreign untracked APK-INSTALL-README.txt and app/buildQA/ left uncommitted.
